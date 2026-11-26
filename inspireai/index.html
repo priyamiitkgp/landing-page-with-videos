@@ -1,0 +1,3879 @@
+<!doctype html>
+<html lang="en-IN">
+
+<head>
+  <!-- Google Tag Manager -->
+  <script>
+    (function (w, d, s, l, i) {
+      w[l] = w[l] || [];
+      w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+      var f = d.getElementsByTagName(s)[0],
+        j = d.createElement(s),
+        dl = l != 'dataLayer' ? '&l=' + l : '';
+      j.async = true;
+      j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+      f.parentNode.insertBefore(j, f);
+    })(window, document, 'script', 'dataLayer', 'GTM-N2D8PJHW');
+  </script>
+
+  <!-- Microsoft Clarity -->
+  <script type="text/javascript">
+    (function (c, l, a, r, i, t, y) {
+      c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments) };
+      t = l.createElement(r);
+      t.async = 1;
+      t.src = "https://www.clarity.ms/tag/" + i;
+      y = l.getElementsByTagName(r)[0];
+      y.parentNode.insertBefore(t, y);
+    })(window, document, "clarity", "script", "xb0cukp1it");
+  </script>
+
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inspire AI by Priyam Dalmia | Build with Priyam</title>
+  <meta name="description"
+    content="Learn AI foundations, do hands-on work, and build guided industry-relevant AI projects in ~1 month, even with a busy daily schedule. By Priyam Dalmia (AI Research Engineer @ Google).">
+  <meta name="robots" content="index, follow">
+
+  <!-- Polynomic-inspired Tech Typography: Funnel Display + Funnel Sans + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400;500;600;700;800&family=Funnel+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet">
+
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      /* Polynomic-inspired architectural palette */
+      --bg: #FFFFFF;
+      --bg-subtle: #F6F6F4;
+      --bg-muted: #EFEFEB;
+      --bg-navy: #090A13;
+      --bg-navy-elevated: #111322;
+      --bg-forest: #1B3326;
+
+      --ink: #0B0B0A;
+      --ink-secondary: #484845;
+      --ink-muted: #767671;
+      --ink-on-dark: #FFFFFF;
+      --ink-on-dark-muted: rgba(255, 255, 255, 0.66);
+
+      --border: #E2E2DD;
+      --border-strong: #C9C9C2;
+      --border-dark: rgba(255, 255, 255, 0.12);
+
+      --accent: #059669;
+      --accent-dark: #047857;
+      --accent-forest: #14532D;
+      --accent-bright: #10B981;
+      --accent-soft: #ECFDF5;
+      --accent-border: #A7F3D0;
+      --danger: #B91C1C;
+      --danger-soft: #FEF2F2;
+
+      --font-display: 'Funnel Display', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'Funnel Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+      --radius-sm: 4px;
+      --radius-md: 6px;
+      --radius-lg: 8px;
+
+      --container: 1180px;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      font-family: var(--font-body);
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.6;
+      font-size: 16px;
+      overflow-x: hidden;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+      font-family: var(--font-display);
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      font-weight: 600;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    /* Always strike through original prices */
+    [data-price="original"] {
+      text-decoration: line-through !important;
+    }
+
+    .old-price {
+      text-decoration: line-through !important;
+      opacity: 0.55;
+      font-weight: 400;
+      margin-left: 6px;
+      font-size: 0.88em;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Scroll progress hairline */
+    .scroll-indicator {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent-forest) 0%, var(--accent) 55%, var(--accent-bright) 100%);
+      width: 0%;
+      z-index: 1001;
+      transition: width 0.08s linear;
+    }
+
+    /* ─── TOP OFFER BAR ─── */
+    .announcement-bar {
+      background: var(--bg-navy);
+      color: var(--ink-on-dark);
+      text-align: center;
+      padding: 9px 16px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      letter-spacing: 0.02em;
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    .announcement-bar strong {
+      color: var(--accent-bright);
+      font-weight: 600;
+    }
+
+    .announcement-bar [data-price="original"] {
+      opacity: 0.55;
+    }
+
+    .announcement-mobile {
+      display: none;
+    }
+
+    /* ─── NAV ─── */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .navbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 24px;
+    }
+
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+
+    .nav-logo-mark {
+      width: 10px;
+      height: 10px;
+      background: var(--accent);
+      border-radius: 2px;
+      display: inline-block;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-size: 0.9rem;
+      color: var(--ink-secondary);
+      font-weight: 500;
+      transition: color 0.15s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent-dark);
+    }
+
+    /* ─── BUTTONS ─── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 13px 24px;
+      border-radius: var(--radius-md);
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.15s ease, box-shadow 0.18s ease;
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #FFFFFF;
+      border-color: var(--accent);
+      box-shadow: 0 2px 10px rgba(5, 150, 105, 0.22);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-dark);
+      border-color: var(--accent-dark);
+      box-shadow: 0 6px 18px rgba(5, 150, 105, 0.3);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--bg);
+      color: var(--ink);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent-forest);
+    }
+
+    .btn-light {
+      background: var(--accent-bright);
+      color: #06281A;
+      border-color: var(--accent-bright);
+      font-weight: 700;
+    }
+
+    .btn-light:hover {
+      background: #34D399;
+      border-color: #34D399;
+      transform: translateY(-1px);
+    }
+
+    .btn-sm {
+      font-size: 0.85rem;
+      padding: 9px 16px;
+    }
+
+    .btn-lg {
+      font-size: 1rem;
+      padding: 15px 28px;
+    }
+
+    .btn-arrow {
+      transition: transform 0.18s ease;
+      display: inline-block;
+    }
+
+    .btn:hover .btn-arrow {
+      transform: translateX(3px);
+    }
+
+    /* ─── SECTION TAGS & HEADINGS ─── */
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-dark);
+      margin-bottom: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .eyebrow-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent-bright);
+      display: inline-block;
+    }
+
+    .dark-section .eyebrow {
+      color: var(--ink-on-dark-muted);
+    }
+
+    .section-heading {
+      font-size: clamp(2rem, 3.8vw, 3rem);
+      font-weight: 600;
+      margin-bottom: 16px;
+      max-width: 720px;
+    }
+
+    .section-lead {
+      font-size: 1.08rem;
+      color: var(--ink-secondary);
+      max-width: 600px;
+      line-height: 1.65;
+    }
+
+    .dark-section .section-lead {
+      color: var(--ink-on-dark-muted);
+    }
+
+    /* ─── 1. HERO ─── */
+    .hero {
+      position: relative;
+      padding: 72px 0 64px;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 65% 55% at 80% 12%, rgba(16, 185, 129, 0.11) 0%, rgba(16, 185, 129, 0) 70%),
+        linear-gradient(to right, rgba(5, 150, 105, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(5, 150, 105, 0.045) 1px, transparent 1px);
+      background-size: 100% 100%, 48px 48px, 48px 48px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 56px;
+      align-items: center;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--accent-forest);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      margin-bottom: 24px;
+    }
+
+    .hero-tag strong {
+      color: var(--accent-dark);
+      font-weight: 700;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 5.1vw, 4.1rem);
+      font-weight: 600;
+      line-height: 1.05;
+      letter-spacing: -0.035em;
+      color: var(--ink);
+      margin-bottom: 22px;
+    }
+
+    .hero h1 span {
+      color: var(--accent);
+    }
+
+    .hero-sub {
+      font-size: clamp(1.05rem, 1.5vw, 1.18rem);
+      color: var(--ink-secondary);
+      max-width: 560px;
+      line-height: 1.65;
+      margin-bottom: 32px;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .hero-meta {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    /* Hero video framed cleanly */
+    .video-frame {
+      background: var(--bg-navy);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      width: 100%;
+      max-width: 320px;
+      margin-left: auto;
+    }
+
+    .video-frame-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 14px;
+      background: #121420;
+      border-bottom: 1px solid var(--border-dark);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: rgba(255, 255, 255, 0.55);
+    }
+
+    .video-dots {
+      display: flex;
+      gap: 5px;
+    }
+
+    .video-dots span {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .video-aspect {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      background: #000;
+    }
+
+    .video-aspect iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* 3-Step Method Architecture Strip */
+    .method-strip {
+      margin-top: 56px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border: 1px solid var(--border);
+      border-top: 2px solid var(--accent);
+      background: var(--bg);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .method-cell {
+      padding: 24px 26px;
+      border-right: 1px solid var(--border);
+    }
+
+    .method-cell:last-child {
+      border-right: none;
+    }
+
+    .method-num {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .method-cell h3 {
+      font-size: 1.1rem;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .method-cell p {
+      font-size: 0.92rem;
+      color: var(--ink-secondary);
+      line-height: 1.5;
+    }
+
+    /* Company strip */
+    .logo-strip {
+      background: var(--bg-subtle);
+      border-bottom: 1px solid var(--border);
+      padding: 22px 0;
+    }
+
+    .logo-strip-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .logo-strip-label {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    .logo-list {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      flex-wrap: wrap;
+    }
+
+    .logo-item {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 28px;
+    }
+
+    .logo-item img {
+      display: block;
+      height: 24px;
+      width: auto;
+      max-width: 124px;
+      object-fit: contain;
+      opacity: 1;
+      transition: transform 0.18s ease;
+    }
+
+    .logo-item img:hover {
+      transform: translateY(-2px);
+    }
+
+    .logo-item img.logo-apple { height: 24px; }
+    .logo-item img.logo-gs { height: 32px; }
+    .logo-item img.logo-jpm { height: 19px; }
+    .logo-item img.logo-flipkart { height: 34px; max-width: 140px; }
+    .logo-item img.logo-zepto { height: 23px; }
+    .logo-item img.logo-accenture { height: 23px; }
+
+    /* ─── 2. ABOUT INSTRUCTOR (DARK ARCHITECTURAL BAND) ─── */
+    .dark-section {
+      background: var(--bg-navy);
+      color: var(--ink-on-dark);
+      padding: 96px 0;
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 0.78fr 1.22fr;
+      gap: 64px;
+      align-items: center;
+    }
+
+    .about-video-wrap {
+      margin-left: 0;
+      border-color: var(--border-dark);
+    }
+
+    .about-name {
+      font-size: clamp(2rem, 3.6vw, 2.8rem);
+      margin-bottom: 6px;
+    }
+
+    .about-role {
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      color: var(--accent-bright);
+      margin-bottom: 28px;
+    }
+
+    .experience-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1px;
+      background: var(--border-dark);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      margin-bottom: 28px;
+    }
+
+    .exp-item {
+      background: var(--bg-navy-elevated);
+      padding: 16px 18px;
+    }
+
+    .exp-org {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 600;
+      color: #FFFFFF;
+      margin-bottom: 2px;
+    }
+
+    .exp-detail {
+      font-size: 0.84rem;
+      color: var(--ink-on-dark-muted);
+    }
+
+    .about-story {
+      font-size: 1rem;
+      color: rgba(255, 255, 255, 0.8);
+      line-height: 1.7;
+      border-left: 2px solid var(--accent-bright);
+      padding-left: 20px;
+    }
+
+    .about-story strong {
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    /* ─── 3. 0 → 1 JOURNEY CURRICULUM MAP ─── */
+    .curriculum-section {
+      padding: 96px 0;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .journey-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 28px;
+      flex-wrap: wrap;
+      margin-bottom: 32px;
+    }
+
+    .journey-totals {
+      display: grid;
+      grid-template-columns: repeat(3, auto);
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .journey-total-cell {
+      background: var(--bg-subtle);
+      padding: 12px 18px;
+      text-align: left;
+    }
+
+    .journey-total-num {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--ink);
+    }
+
+    .journey-total-label {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    /* Visual 0 -> 1 Delta + Elevation Map Graphic */
+    .delta-map {
+      background-color: #FAFAF8;
+      background-image:
+        linear-gradient(to right, rgba(11, 11, 10, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(11, 11, 10, 0.03) 1px, transparent 1px);
+      background-size: 32px 32px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      margin-bottom: 18px;
+    }
+
+    .delta-grid {
+      display: grid;
+      grid-template-columns: 1fr 0.72fr 1fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .delta-box {
+      border-radius: var(--radius-md);
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .delta-box.is-start {
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+    }
+
+    .delta-box.is-finish {
+      background: var(--bg-navy);
+      color: #FFFFFF;
+      border: 1px solid #1E2235;
+    }
+
+    .delta-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--ink-muted);
+    }
+
+    .delta-box.is-finish .delta-badge {
+      color: var(--accent-bright);
+    }
+
+    .delta-box h3 {
+      font-size: 1.15rem;
+      line-height: 1.2;
+    }
+
+    .delta-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 0.88rem;
+      color: var(--ink-secondary);
+      line-height: 1.45;
+    }
+
+    .delta-box.is-finish .delta-list {
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    .delta-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .delta-list .mark {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .delta-box.is-start .mark {
+      color: var(--ink-muted);
+    }
+
+    .delta-box.is-finish .mark {
+      color: var(--accent-bright);
+      font-weight: 700;
+    }
+
+    .delta-box-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .stick-figure {
+      width: 58px;
+      height: 58px;
+      flex-shrink: 0;
+    }
+
+    .delta-bridge {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 6px;
+      text-align: center;
+    }
+
+    .delta-bridge-label {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid #BBDFC9;
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+      white-space: nowrap;
+    }
+
+    .delta-arrow-svg {
+      display: block;
+      width: 100%;
+      max-width: 170px;
+      height: 44px;
+    }
+
+    .delta-bridge-sub {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-secondary);
+      line-height: 1.45;
+    }
+
+    .delta-mobile-arrow {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 10px 14px;
+      margin: 2px 0;
+      background: var(--bg);
+      border: 1px dashed #BBDFC9;
+      border-radius: var(--radius-md);
+    }
+
+    .delta-mobile-arrow-text {
+      text-align: left;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-secondary);
+      line-height: 1.4;
+    }
+
+    .delta-mobile-arrow-text strong {
+      display: block;
+      color: var(--accent);
+      font-size: 0.74rem;
+      letter-spacing: 0.05em;
+    }
+
+    /* Proof Graphic Placeholder Cards */
+    .proof-placeholder {
+      padding: 36px 24px;
+      background: #FAFAF8;
+      background-image:
+        linear-gradient(to right, rgba(11, 11, 10, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(11, 11, 10, 0.03) 1px, transparent 1px);
+      background-size: 24px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      min-height: 300px;
+      gap: 14px;
+    }
+
+    .proof-placeholder-badge {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--bg);
+      border: 1px dashed var(--border-strong);
+      color: var(--ink-muted);
+    }
+
+    .proof-placeholder h4 {
+      font-size: 1.12rem;
+      color: var(--ink);
+    }
+
+    .proof-placeholder p {
+      font-size: 0.88rem;
+      color: var(--ink-secondary);
+      max-width: 340px;
+      line-height: 1.5;
+    }
+
+    .proof-caption {
+      padding: 14px 18px;
+      border-top: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 0.86rem;
+      color: var(--ink-secondary);
+      line-height: 1.45;
+    }
+
+    .proof-caption strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .browser-label-highlight {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent-forest);
+    }
+
+    /* Value Breakdown Offer Card (Clean BuildWithPriyam style) */
+    .enroll-header {
+      margin-bottom: 40px;
+    }
+
+    .value-card {
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    .value-card-head {
+      padding: 16px 26px;
+      background: var(--bg-subtle);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-secondary);
+    }
+
+    .value-rows {
+      padding: 6px 26px;
+    }
+
+    .value-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .value-row:last-child {
+      border-bottom: none;
+    }
+
+    .value-row-title {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+
+    .value-row-sub {
+      font-size: 0.85rem;
+      color: var(--ink-secondary);
+      line-height: 1.4;
+    }
+
+    .value-row-amt {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .value-card-footer {
+      background: var(--bg-navy);
+      color: #FFFFFF;
+      padding: 24px 26px;
+    }
+
+    .value-totals-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .value-total-label {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: rgba(255, 255, 255, 0.58);
+      margin-bottom: 4px;
+    }
+
+    .value-total-label.is-green {
+      color: var(--accent-bright);
+    }
+
+    .value-combined-strike {
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      font-weight: 700;
+      text-decoration: line-through;
+      color: #F87171;
+      line-height: 1;
+    }
+
+    .value-offer-price {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      line-height: 1;
+    }
+
+    .value-offer-current {
+      font-family: var(--font-display);
+      font-size: 2.3rem;
+      font-weight: 700;
+      color: var(--accent-bright);
+      letter-spacing: -0.03em;
+    }
+
+    .value-offer-orig {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      color: rgba(255, 255, 255, 0.45);
+    }
+
+    /* Compact Time-to-Complete Strip */
+    .pace-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--bg);
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+
+    .pace-cell {
+      padding: 14px 18px;
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .pace-cell:last-child {
+      border-right: none;
+    }
+
+    .pace-cell.is-highlight {
+      background: var(--bg-subtle);
+    }
+
+    .pace-val {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .pace-desc {
+      font-size: 0.8rem;
+      color: var(--ink-secondary);
+      line-height: 1.35;
+    }
+
+    .elevation-nodes {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .elevation-nodes.is-hidden {
+      display: none;
+    }
+
+    .elevation-node-btn {
+      appearance: none;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.15s ease, background 0.15s ease;
+    }
+
+    .elevation-node-btn:hover,
+    .elevation-node-btn.is-active {
+      border-color: var(--ink);
+      background: #FFFFFF;
+      transform: translateY(-1px);
+    }
+
+    .elevation-node-btn.is-active {
+      box-shadow: inset 0 2px 0 var(--accent-bright);
+    }
+
+    .elevation-coord {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 2px;
+    }
+
+    .elevation-name {
+      font-family: var(--font-display);
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    /* Focused View (Zero-clutter filtered grid when a specific pillar tab is selected) */
+    .focused-view {
+      display: none;
+    }
+
+    .focused-view.is-visible {
+      display: block;
+    }
+
+    .journey-spine.is-hidden {
+      display: none;
+    }
+
+    .focused-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .focused-grid.is-two-col {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .focused-card {
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--ink);
+      border-radius: var(--radius-md);
+      padding: 20px 22px;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .focused-card[data-type="lab"] {
+      border-left-color: #1D4ED8;
+      background: #F8FAFF;
+    }
+
+    .focused-card[data-type="project"] {
+      border-left-color: #15803D;
+      border-color: #BBDFC9;
+      border-left-width: 3px;
+      background: #F3FAF6;
+    }
+
+    .focused-card-stage {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+    }
+
+    .focused-card h4 {
+      font-size: 1.12rem;
+      color: var(--ink);
+      margin-top: 4px;
+      margin-bottom: 6px;
+    }
+
+    .focused-card p {
+      font-size: 0.9rem;
+      color: var(--ink-secondary);
+      line-height: 1.5;
+    }
+
+    .focused-card-foot {
+      padding-top: 10px;
+      border-top: 1px solid rgba(11, 11, 10, 0.08);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* Pillar Filter Bar (Lectures / Hands-on / Projects) */
+    .pillar-filter-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 32px;
+      padding: 12px 16px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+    }
+
+    .pillar-filters {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pillar-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 500;
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--ink-secondary);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .pillar-btn:hover {
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+
+    .pillar-btn.active {
+      background: var(--accent);
+      color: #FFFFFF;
+      border-color: var(--accent);
+    }
+
+    .pillar-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 2px;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .dot-lecture {
+      background: #0B0B0A;
+    }
+
+    .dot-lab {
+      background: #1D4ED8;
+    }
+
+    .dot-project {
+      background: #15803D;
+    }
+
+    .pillar-btn.active .dot-lecture {
+      background: #FFFFFF;
+    }
+
+    .pillar-btn.active .dot-lab {
+      background: #60A5FA;
+    }
+
+    .pillar-btn.active .dot-project {
+      background: #34D399;
+    }
+
+    .filter-hint {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--ink-muted);
+    }
+
+    /* 0 -> 1 Connected Vertical Spine */
+    .journey-spine {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      padding-left: 44px;
+    }
+
+    .journey-spine::before {
+      content: '';
+      position: absolute;
+      left: 15px;
+      top: 18px;
+      bottom: 18px;
+      width: 2px;
+      background: linear-gradient(to bottom, #A7F3D0 0%, #059669 55%, #14532D 100%);
+    }
+
+    .journey-stage {
+      position: relative;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      background: var(--bg);
+      overflow: hidden;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .journey-stage.is-highlighted {
+      border-color: var(--ink);
+      box-shadow: 0 8px 24px rgba(11, 11, 10, 0.06);
+    }
+
+    .journey-stage.stage-final {
+      border-color: #1B3326;
+    }
+
+    /* Coordinate Node on the Spine */
+    .stage-marker {
+      position: absolute;
+      left: -44px;
+      top: 20px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      border: 2px solid var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 700;
+      color: var(--accent-forest);
+      z-index: 2;
+    }
+
+    .stage-final .stage-marker {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .stage-head {
+      padding: 18px 24px;
+      background: var(--bg-subtle);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .stage-final .stage-head {
+      background: var(--bg-navy);
+      color: #FFFFFF;
+      border-bottom-color: var(--border-dark);
+    }
+
+    .stage-head-left {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .stage-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--accent);
+    }
+
+    .stage-final .stage-kicker {
+      color: var(--accent-bright);
+    }
+
+    .stage-head h3 {
+      font-size: 1.25rem;
+      font-weight: 600;
+    }
+
+    .stage-outcome {
+      font-size: 0.88rem;
+      color: var(--ink-secondary);
+    }
+
+    .stage-final .stage-outcome {
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .stage-meta-pill {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 5px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--ink-secondary);
+      white-space: nowrap;
+    }
+
+    .stage-final .stage-meta-pill {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: var(--border-dark);
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    /* 3-Track Swimlane (Learn -> Practice -> Ship) */
+    .stage-lanes {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+    }
+
+    .stage-lane {
+      padding: 20px 22px;
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      position: relative;
+    }
+
+    .stage-lane:last-child {
+      border-right: none;
+    }
+
+    /* Subtle desktop flow chevron between columns */
+    .stage-lane:not(:last-child)::after {
+      content: '→';
+      position: absolute;
+      right: -11px;
+      top: 20px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--ink-muted);
+      z-index: 2;
+    }
+
+    .lane-label {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 2px;
+    }
+
+    .lane-label.is-lecture {
+      color: var(--ink);
+    }
+
+    .lane-label.is-lab {
+      color: #1D4ED8;
+    }
+
+    .lane-label.is-project {
+      color: #15803D;
+    }
+
+    /* Module Node Chip */
+    .module-node {
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--ink);
+      border-radius: var(--radius-sm);
+      padding: 11px 13px;
+      background: var(--bg);
+      transition: opacity 0.18s ease, border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .module-node:hover {
+      border-color: var(--ink);
+      transform: translateY(-1px);
+    }
+
+    .module-node[data-type="lab"] {
+      border-left-color: #1D4ED8;
+      background: #F8FAFF;
+    }
+
+    .module-node[data-type="project"] {
+      border-left-color: #15803D;
+      background: #F3FAF6;
+      border-color: #BBDFC9;
+      border-left-width: 3px;
+    }
+
+    .module-node.is-dimmed {
+      opacity: 0.24;
+      transform: none;
+    }
+
+    .module-node-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 3px;
+    }
+
+    .module-node-title {
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+
+    .module-ch {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      padding-top: 2px;
+    }
+
+    .module-node-sub {
+      font-size: 0.82rem;
+      color: var(--ink-secondary);
+      line-height: 1.45;
+    }
+
+    /* Milestone Unlocked Box (when a stage focuses on labs/lectures before capstone) */
+    .milestone-box {
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      background: var(--bg-subtle);
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .milestone-box-tag {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+    }
+
+    .milestone-box-text {
+      font-family: var(--font-display);
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.35;
+    }
+
+    @media (max-width: 980px) {
+      .delta-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .delta-bridge {
+        display: none;
+      }
+
+      .delta-mobile-arrow {
+        display: flex;
+      }
+
+      .pace-strip {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .pace-cell:nth-child(2) {
+        border-right: none;
+      }
+
+      .pace-cell:nth-child(1),
+      .pace-cell:nth-child(2) {
+        border-bottom: 1px solid var(--border);
+      }
+
+      .stage-lanes {
+        grid-template-columns: 1fr;
+      }
+
+      .stage-lane {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        padding: 16px 18px;
+      }
+
+      .stage-lane:last-child {
+        border-bottom: none;
+      }
+
+      .stage-lane:not(:last-child)::after {
+        display: none;
+      }
+
+      .focused-grid,
+      .focused-grid.is-two-col {
+        grid-template-columns: 1fr;
+      }
+
+      .elevation-nodes {
+        display: flex;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scroll-snap-type: x mandatory;
+        padding-bottom: 4px;
+      }
+
+      .elevation-node-btn {
+        flex: 0 0 156px;
+        scroll-snap-align: start;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .journey-totals {
+        width: 100%;
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .journey-total-cell {
+        padding: 10px 12px;
+      }
+
+      .journey-total-num {
+        font-size: 1.15rem;
+      }
+
+      .delta-map {
+        padding: 16px 14px;
+      }
+
+      .delta-box {
+        padding: 16px;
+      }
+
+      .pace-cell {
+        padding: 12px 14px;
+      }
+
+      .pace-val {
+        font-size: 1.05rem;
+      }
+
+      .pillar-filter-bar {
+        padding: 10px 12px;
+      }
+
+      .filter-hint {
+        display: none;
+      }
+
+      .journey-spine {
+        padding-left: 34px;
+        gap: 18px;
+      }
+
+      .journey-spine::before {
+        left: 11px;
+      }
+
+      .stage-marker {
+        left: -34px;
+        width: 24px;
+        height: 24px;
+        font-size: 0.56rem;
+      }
+
+      .stage-head {
+        padding: 14px 16px;
+      }
+
+      .stage-head h3 {
+        font-size: 1.1rem;
+      }
+    }
+
+    /* ─── 4. VISUAL PROOF & RESUME IMPACT ─── */
+    .proof-section {
+      padding: 96px 0;
+      background: var(--bg-subtle);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .proof-pillars {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin: 40px 0 44px;
+    }
+
+    .pillar-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-top: 2px solid var(--accent);
+      border-radius: var(--radius-md);
+      padding: 22px 24px;
+    }
+
+    .pillar-box h3 {
+      font-size: 1.08rem;
+      margin-bottom: 6px;
+    }
+
+    .pillar-box p {
+      font-size: 0.92rem;
+      color: var(--ink-secondary);
+      line-height: 1.55;
+    }
+
+    .visual-showcase {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+
+    .browser-frame {
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    .browser-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      background: var(--bg-muted);
+      border-bottom: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-secondary);
+    }
+
+    .browser-dots {
+      display: flex;
+      gap: 5px;
+    }
+
+    .browser-dots span {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #CFCFC8;
+    }
+
+    .browser-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    /* Resume Proof Card */
+    .resume-card {
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    .resume-card-head {
+      padding: 18px 26px;
+      background: var(--bg-navy);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .resume-card-title {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 600;
+    }
+
+    .resume-card-tag {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--accent-bright);
+    }
+
+    .resume-bullets {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1px;
+      background: var(--border);
+    }
+
+    .resume-bullet {
+      background: var(--bg);
+      padding: 20px 24px;
+    }
+
+    .resume-bullet-label {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .resume-bullet p {
+      font-size: 0.92rem;
+      color: var(--ink);
+      line-height: 1.55;
+    }
+
+    /* ─── 5. DOs & DON'Ts THESIS SECTION ─── */
+    .thesis-section {
+      padding: 96px 0;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .dos-donts-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-top: 40px;
+    }
+
+    .thesis-col {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    .thesis-col-head {
+      padding: 16px 24px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .thesis-col.dont .thesis-col-head {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .thesis-col.do .thesis-col-head {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .thesis-list {
+      list-style: none;
+    }
+
+    .thesis-list li {
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .thesis-list li:last-child {
+      border-bottom: none;
+    }
+
+    .thesis-icon {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.9rem;
+      line-height: 1.4;
+      flex-shrink: 0;
+    }
+
+    .thesis-col.dont .thesis-icon {
+      color: var(--danger);
+    }
+
+    .thesis-col.do .thesis-icon {
+      color: var(--accent);
+    }
+
+    .thesis-item-title {
+      font-family: var(--font-display);
+      font-size: 1.02rem;
+      font-weight: 600;
+      margin-bottom: 3px;
+      color: var(--ink);
+    }
+
+    .thesis-item-desc {
+      font-size: 0.9rem;
+      color: var(--ink-secondary);
+      line-height: 1.5;
+    }
+
+    /* Compact Market Signal Bar */
+    .signal-strip {
+      margin-top: 32px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--bg-subtle);
+      overflow: hidden;
+    }
+
+    .signal-item {
+      padding: 22px 24px;
+      border-right: 1px solid var(--border);
+    }
+
+    .signal-item:last-child {
+      border-right: none;
+    }
+
+    .signal-num {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .signal-text {
+      font-size: 0.86rem;
+      color: var(--ink-secondary);
+      line-height: 1.45;
+    }
+
+    /* ─── 6. TESTIMONIALS ─── */
+    .testimonials-section {
+      padding: 96px 0;
+      background: var(--bg-subtle);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 40px;
+      align-items: start;
+    }
+
+    .review-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .review-quote {
+      font-size: 0.96rem;
+      color: var(--ink-secondary);
+      line-height: 1.65;
+    }
+
+    .review-quote strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .review-author {
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .review-name {
+      font-family: var(--font-display);
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .review-context {
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+    }
+
+    .company-pill {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: var(--radius-sm);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent-forest);
+      white-space: nowrap;
+    }
+
+    .video-review-card {
+      background: var(--bg-navy);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      color: #FFFFFF;
+    }
+
+    .video-review-meta {
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.84rem;
+    }
+
+    .video-review-meta span {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--accent-bright);
+    }
+
+    /* ─── 7. ENROLL / PRICING + FAQ ─── */
+    .enroll-section {
+      padding: 96px 0;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .enroll-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    .pricing-card {
+      background: var(--bg-navy);
+      color: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      border: 1px solid #1E2235;
+    }
+
+    .pricing-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .pricing-badge {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-bright);
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      padding: 5px 10px;
+      border-radius: var(--radius-sm);
+    }
+
+    .pricing-card h3 {
+      font-size: 1.55rem;
+      margin-bottom: 18px;
+    }
+
+    .price-display {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 6px;
+    }
+
+    .price-current {
+      font-family: var(--font-display);
+      font-size: 3.1rem;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.03em;
+    }
+
+    .price-original {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      color: rgba(255, 255, 255, 0.45);
+    }
+
+    .price-save {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--accent-bright);
+      margin-bottom: 24px;
+    }
+
+    .pricing-list {
+      list-style: none;
+      margin-bottom: 28px;
+      border-top: 1px solid var(--border-dark);
+      padding-top: 20px;
+    }
+
+    .pricing-list li {
+      font-size: 0.94rem;
+      color: rgba(255, 255, 255, 0.85);
+      padding: 7px 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pricing-list li::before {
+      content: '✓';
+      font-family: var(--font-mono);
+      color: var(--accent-bright);
+      font-weight: 700;
+    }
+
+    .pricing-cta {
+      width: 100%;
+    }
+
+    .pricing-guarantee {
+      margin-top: 14px;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--ink-on-dark-muted);
+    }
+
+    /* Compact FAQ beside Pricing */
+    .faq-col h3 {
+      font-size: 1.55rem;
+      margin-bottom: 8px;
+    }
+
+    .faq-col-sub {
+      font-size: 0.95rem;
+      color: var(--ink-secondary);
+      margin-bottom: 24px;
+    }
+
+    .faq-list {
+      border-top: 1px solid var(--border);
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .faq-question {
+      width: 100%;
+      background: transparent;
+      border: 0;
+      padding: 18px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      text-align: left;
+      font-family: var(--font-display);
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .faq-icon {
+      font-family: var(--font-mono);
+      font-size: 1.1rem;
+      color: var(--ink-muted);
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .faq-item.active .faq-icon {
+      transform: rotate(45deg);
+      color: var(--ink);
+    }
+
+    .faq-answer-wrapper {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.25s ease;
+    }
+
+    .faq-answer {
+      padding-bottom: 18px;
+      font-size: 0.93rem;
+      color: var(--ink-secondary);
+      line-height: 1.65;
+    }
+
+    /* ─── FINAL PUSH CTA BAND ─── */
+    .final-band {
+      background: var(--bg-forest);
+      color: #FFFFFF;
+      padding: 80px 0;
+      text-align: center;
+    }
+
+    .final-band h2 {
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      max-width: 700px;
+      margin: 0 auto 16px;
+    }
+
+    .final-band p {
+      font-size: 1.05rem;
+      color: rgba(255, 255, 255, 0.78);
+      max-width: 520px;
+      margin: 0 auto 32px;
+    }
+
+    .final-meta {
+      margin-top: 20px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: rgba(255, 255, 255, 0.62);
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--bg);
+      padding: 40px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+      font-size: 0.88rem;
+      color: var(--ink-secondary);
+    }
+
+    .footer-links a {
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      color: var(--ink);
+    }
+
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+    }
+
+    .footer-bottom a {
+      color: var(--ink);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 980px) {
+
+      .hero-grid,
+      .about-grid,
+      .phase-top,
+      .enroll-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .video-frame {
+        margin: 0 auto;
+      }
+
+      .phase-left {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .testimonials-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .nav-links {
+        display: none;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .announcement-desktop {
+        display: none;
+      }
+
+      .announcement-mobile {
+        display: inline;
+      }
+
+      .hero {
+        padding: 48px 0 44px;
+      }
+
+      .dark-section,
+      .curriculum-section,
+      .proof-section,
+      .thesis-section,
+      .testimonials-section,
+      .enroll-section {
+        padding: 64px 0;
+      }
+
+      .method-strip,
+      .proof-pillars,
+      .visual-showcase,
+      .resume-bullets,
+      .dos-donts-grid,
+      .signal-strip,
+      .testimonials-grid,
+      .experience-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .method-cell,
+      .signal-item {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .method-cell:last-child,
+      .signal-item:last-child {
+        border-bottom: none;
+      }
+
+      .pricing-card {
+        padding: 26px 22px;
+      }
+
+      .price-current {
+        font-size: 2.5rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <noscript>
+    <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N2D8PJHW" height="0" width="0"
+      style="display:none;visibility:hidden"></iframe>
+  </noscript>
+
+  <div class="scroll-indicator" id="scrollIndicator"></div>
+
+  <!-- OFFER BAR -->
+  <div class="announcement-bar">
+    <span class="announcement-desktop">
+      LAUNCH OFFER: <strong data-price="current">₹1,999</strong>
+      &nbsp;·&nbsp; REGULAR <span data-price="original">₹4,499</span>
+      &nbsp;·&nbsp; 7-DAY MONEY-BACK GUARANTEE
+    </span>
+    <span class="announcement-mobile">
+      LAUNCH: <strong data-price="current">₹1,999</strong> · REG <span data-price="original">₹4,499</span>
+    </span>
+  </div>
+
+  <!-- NAV -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="#" class="nav-logo">
+        <span class="nav-logo-mark"></span>
+        Build with Priyam
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#about">About</a>
+        <a href="#curriculum">Curriculum</a>
+        <a href="#proof">Visual Proof</a>
+        <a href="#thesis">AI Career Thesis</a>
+        <a href="#reviews">Reviews</a>
+      </nav>
+
+      <a href="https://inspireai.freshlearn.com/checkout/Course/40017" class="btn btn-primary btn-sm checkout-link">
+        Enroll · <span data-price="current">₹1,999</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- 1. HERO -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <div class="hero-tag">
+              <span class="eyebrow-dot"></span>
+              <strong>INSPIRE AI</strong> · By Priyam Dalmia (AI Research @ Google)
+            </div>
+
+            <h1>
+              Learn foundations.<br>
+              Do hands-on work.<br>
+              <span>Build industry-relevant projects.</span>
+            </h1>
+
+            <p class="hero-sub">
+              The right way to use the AI wave. Skip the tool-chasing hype—build real intuition, complete hands-on
+              coding labs, and build 3 industry-relevant AI agent projects in a month, even with a busy daily schedule.
+            </p>
+
+            <div class="hero-actions">
+              <a href="https://inspireai.freshlearn.com/checkout/Course/40017"
+                class="btn btn-primary btn-lg checkout-link">
+                Enroll Now — <span data-price="current">₹1,999</span>
+                <span class="old-price" data-price="original">₹4,499</span>
+                <span class="btn-arrow">→</span>
+              </a>
+              <a href="#curriculum" class="btn btn-secondary btn-lg">
+                View Curriculum
+              </a>
+            </div>
+
+            <div class="hero-meta">
+              <span>✓ 7-day money-back guarantee</span>
+              <span>✓ ~1 month even with a busy schedule</span>
+              <span>✓ 1,000+ engineers trained</span>
+            </div>
+          </div>
+
+          <div>
+            <div class="video-frame">
+              <div class="video-frame-bar">
+                <div class="video-dots"><span></span><span></span><span></span></div>
+                <span>inspire-ai / intro.mp4</span>
+              </div>
+              <div class="video-aspect">
+                <iframe loading="eager"
+                  src="https://www.youtube.com/embed/BUoTBrZVJik?autoplay=1&mute=1&playsinline=1&modestbranding=1&rel=0&loop=1&playlist=BUoTBrZVJik"
+                  title="Inspire AI Introduction"
+                  allow="autoplay; accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowfullscreen></iframe>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3-Step Core Promise -->
+        <div class="method-strip">
+          <div class="method-cell">
+            <div class="method-num">01 / FOUNDATIONS</div>
+            <h3>First-principles clarity</h3>
+            <p>Understand how ML, LLMs, diffusion, and agents actually work—without getting buried in heavy academic
+              math.</p>
+          </div>
+          <div class="method-cell">
+            <div class="method-num">02 / HANDS-ON WORK</div>
+            <h3>Build, don't binge</h3>
+            <p>Short focused lessons paired immediately with guided coding, visualizations, and intuition exercises.</p>
+          </div>
+          <div class="method-cell">
+            <div class="method-num">03 / INDUSTRY-RELEVANT PROJECTS</div>
+            <h3>Verifiable market value</h3>
+            <p>Ship 3 guided AI agent projects to GitHub &amp; LinkedIn with clear resume bullets recruiters respect.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ALUMNI COMPANIES -->
+    <div class="logo-strip">
+      <div class="container logo-strip-inner">
+        <div class="logo-strip-label">Engineers trained now work at</div>
+        <div class="logo-list">
+          <span class="logo-item"><img src="./assets/logos/apple.svg" alt="Apple" class="logo-apple" loading="lazy"></span>
+          <span class="logo-item"><img src="./assets/logos/microsoft.svg" alt="Microsoft" loading="lazy"></span>
+          <span class="logo-item"><img src="./assets/logos/goldmansachs.svg" alt="Goldman Sachs" class="logo-gs" loading="lazy"></span>
+          <span class="logo-item"><img src="./assets/logos/jpmorgan.svg" alt="J.P. Morgan" class="logo-jpm" loading="lazy"></span>
+          <span class="logo-item"><img src="./assets/logos/flipkart.svg" alt="Flipkart" class="logo-flipkart" loading="lazy"></span>
+          <span class="logo-item"><img src="./assets/logos/zepto.svg" alt="Zepto" class="logo-zepto" loading="lazy"></span>
+          <span class="logo-item"><img src="./assets/logos/accenture.svg" alt="Accenture" class="logo-accenture" loading="lazy"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. ABOUT ME -->
+    <section class="dark-section" id="about">
+      <div class="container">
+        <div class="about-grid">
+          <div>
+            <div class="video-frame about-video-wrap">
+              <div class="video-frame-bar">
+                <div class="video-dots"><span></span><span></span><span></span></div>
+                <span>priyam / message.mp4</span>
+              </div>
+              <div class="video-aspect">
+                <iframe loading="lazy" src="https://www.youtube.com/embed/M7NZibkfy6w?modestbranding=1&rel=0"
+                  title="Message from Priyam Dalmia"
+                  allow="autoplay; accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowfullscreen></iframe>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="eyebrow">
+              <span class="eyebrow-dot"></span>
+              Your Instructor
+            </div>
+            <h2 class="about-name">Priyam Dalmia</h2>
+            <div class="about-role">AI Research Engineer @ Google · IIT Kharagpur</div>
+
+            <div class="experience-grid">
+              <div class="exp-item">
+                <div class="exp-org">Google</div>
+                <div class="exp-detail">AI Research Engineer (Current)</div>
+              </div>
+              <div class="exp-item">
+                <div class="exp-org">Microsoft Research</div>
+                <div class="exp-detail">Ex-Research · Self-taught into AI</div>
+              </div>
+              <div class="exp-item">
+                <div class="exp-org">American Express</div>
+                <div class="exp-detail">Ex-AI/ML Engineer</div>
+              </div>
+              <div class="exp-item">
+                <div class="exp-org">1,000+ Engineers</div>
+                <div class="exp-detail">Mentored across top tech teams</div>
+              </div>
+            </div>
+
+            <div class="about-story">
+              <strong>I didn't start in AI.</strong> I studied Aerospace at IIT Kharagpur and worked in fluid dynamics.
+              My first AI role came after a string of rejections—because nobody told me what to build or how to show
+              it. Once I focused on <strong>foundations and real projects</strong>, I broke into Microsoft Research,
+              then AMEX AI/ML, and now Google. Inspire AI is the exact blueprint I had to figure out the hard way.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 0 → 1 JOURNEY CURRICULUM MAP -->
+    <section class="curriculum-section" id="curriculum">
+      <div class="container">
+
+        <div class="journey-header">
+          <div>
+            <div class="eyebrow">
+              <span class="eyebrow-dot"></span>
+              The 0 → 1 Curriculum Map
+            </div>
+            <h2 class="section-heading">From basic Python to shipping 3 AI agents.</h2>
+            <p class="section-lead">
+              Every live module in the exact order you take it—pairing concise lectures with hands-on coding labs and
+              3 industry-relevant AI agent projects.
+            </p>
+          </div>
+
+          <div class="journey-totals" aria-label="Published course breakdown">
+            <div class="journey-total-cell">
+              <div class="journey-total-num">8</div>
+              <div class="journey-total-label">Lectures · 63 ch</div>
+            </div>
+            <div class="journey-total-cell">
+              <div class="journey-total-num">4</div>
+              <div class="journey-total-label">Hands-on · 18 ch</div>
+            </div>
+            <div class="journey-total-cell">
+              <div class="journey-total-num">3</div>
+              <div class="journey-total-label">Projects · 17 ch</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Integrated 0 -> 1 Journey Delta Graphic (Confused Stick Figure -> Arrow -> Confident Starry Stick Figure) -->
+        <div class="delta-map">
+          <div class="delta-grid">
+
+            <!-- 0.0 START: CONFUSED STICK FIGURE -->
+            <div class="delta-box is-start">
+              <div class="delta-box-head">
+                <div>
+                  <div class="delta-badge">0.0 · DAY 1 (START)</div>
+                  <h3>Basic Python.<br>Confused about AI.</h3>
+                </div>
+                <!-- Minimal Editorial Confused Stick Figure -->
+                <svg class="stick-figure" viewBox="0 0 64 64" fill="none" aria-label="Confused engineer stick figure">
+                  <!-- Question marks -->
+                  <text x="8" y="18" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600"
+                    fill="#8A8A86">?</text>
+                  <text x="48" y="15" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600"
+                    fill="#8A8A86">?</text>
+                  <!-- Head -->
+                  <circle cx="32" cy="20" r="8" stroke="#0B0B0A" stroke-width="2" />
+                  <!-- Confused face -->
+                  <circle cx="29.5" cy="19" r="1" fill="#0B0B0A" />
+                  <circle cx="34.5" cy="19" r="1" fill="#0B0B0A" />
+                  <path d="M29.5 23.5 Q31 22 32.5 23.5 Q34 25 35 23" stroke="#0B0B0A" stroke-width="1.4"
+                    stroke-linecap="round" />
+                  <!-- Torso -->
+                  <line x1="32" y1="28" x2="32" y2="44" stroke="#0B0B0A" stroke-width="2" stroke-linecap="round" />
+                  <!-- Left arm scratching head -->
+                  <path d="M32 33 L23 30 L25 22" stroke="#0B0B0A" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                  <!-- Right arm shrugging -->
+                  <path d="M32 33 L42 38" stroke="#0B0B0A" stroke-width="2" stroke-linecap="round" />
+                  <!-- Legs -->
+                  <path d="M32 44 L25 57" stroke="#0B0B0A" stroke-width="2" stroke-linecap="round" />
+                  <path d="M32 44 L39 57" stroke="#0B0B0A" stroke-width="2" stroke-linecap="round" />
+                </svg>
+              </div>
+              <ul class="delta-list">
+                <li><span class="mark">—</span><span>Knows basic coding, but AI feels like a black box.</span></li>
+                <li><span class="mark">—</span><span>Consumes AI tools &amp; tutorials without building real
+                    systems.</span></li>
+                <li><span class="mark">—</span><span>No credible AI work to show on GitHub or defend in
+                    interviews.</span></li>
+              </ul>
+            </div>
+
+            <!-- DESKTOP JOURNEY ARROW + INFO -->
+            <div class="delta-bridge">
+              <span class="delta-bridge-label">THE 0 → 1 JOURNEY</span>
+              <svg class="delta-arrow-svg" viewBox="0 0 170 44" fill="none" aria-hidden="true">
+                <path d="M8 28 Q 84 12, 152 22" stroke="#15803D" stroke-width="2.5" stroke-linecap="round"
+                  stroke-dasharray="5 4" />
+                <path d="M144 13 L158 22 L144 31" stroke="#15803D" stroke-width="2.5" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg>
+              <div class="delta-bridge-sub">
+                <strong>~1 month, even with a busy schedule</strong><br>
+                8 lectures · 4 labs · 3 AI agents
+              </div>
+            </div>
+
+            <!-- MOBILE VERTICAL JOURNEY ARROW + INFO -->
+            <div class="delta-mobile-arrow">
+              <svg width="26" height="44" viewBox="0 0 26 44" fill="none" aria-hidden="true">
+                <line x1="13" y1="2" x2="13" y2="36" stroke="#15803D" stroke-width="2.4" stroke-dasharray="4 3"
+                  stroke-linecap="round" />
+                <path d="M6 30 L13 39 L20 30" stroke="#15803D" stroke-width="2.4" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg>
+              <div class="delta-mobile-arrow-text">
+                <strong>YOUR 0 → 1 JOURNEY (~1 MONTH)</strong>
+                8 lectures · 4 hands-on labs · 3 AI agents
+              </div>
+            </div>
+
+            <!-- 1.0 FINISH: CONFIDENT STARRY STICK FIGURE -->
+            <div class="delta-box is-finish">
+              <div class="delta-box-head">
+                <div>
+                  <div class="delta-badge">1.0 · DAY 30 (FINISH)</div>
+                  <h3>Confident AI builder<br>with real proof.</h3>
+                </div>
+                <!-- Minimal Editorial Confident Starry Stick Figure -->
+                <svg class="stick-figure" viewBox="0 0 64 64" fill="none"
+                  aria-label="Confident starry engineer stick figure">
+                  <!-- Crisp 4-point stars / sparkles -->
+                  <path d="M12 10 L13.5 14 L17.5 15.5 L13.5 17 L12 21 L10.5 17 L6.5 15.5 L10.5 14 Z" fill="#10B981" />
+                  <path d="M52 8 L53.2 11.2 L56.5 12.5 L53.2 13.8 L52 17 L50.8 13.8 L47.5 12.5 L50.8 11.2 Z"
+                    fill="#34D399" />
+                  <path d="M54 27 L54.8 29.2 L57 30 L54.8 30.8 L54 33 L53.2 30.8 L51 30 L53.2 29.2 Z" fill="#FFFFFF"
+                    opacity="0.85" />
+                  <!-- Head -->
+                  <circle cx="32" cy="20" r="8" stroke="#FFFFFF" stroke-width="2" />
+                  <!-- Confident smile -->
+                  <circle cx="29.5" cy="19" r="1" fill="#FFFFFF" />
+                  <circle cx="34.5" cy="19" r="1" fill="#FFFFFF" />
+                  <path d="M29 22.5 Q32 25.5 35 22.5" stroke="#10B981" stroke-width="1.6" stroke-linecap="round" />
+                  <!-- Torso -->
+                  <line x1="32" y1="28" x2="32" y2="44" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" />
+                  <!-- Confident raised arms -->
+                  <path d="M32 33 L21 25" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" />
+                  <path d="M32 33 L43 25" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" />
+                  <!-- Grounded stance legs -->
+                  <path d="M32 44 L24 57" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" />
+                  <path d="M32 44 L40 57" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" />
+                </svg>
+              </div>
+              <ul class="delta-list">
+                <li><span class="mark">✓</span><span>Clear foundations across LLMs, ML, GenAI, and Agents.</span></li>
+                <li><span class="mark">✓</span><span>4 hands-on coding activities completed from scratch.</span></li>
+                <li><span class="mark">✓</span><span><strong>3 industry-relevant AI agent projects</strong> shipped
+                    &amp; interview-ready.</span></li>
+              </ul>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Compact Time-to-Complete Strip -->
+        <div class="pace-strip" aria-label="Estimated time commitment">
+          <div class="pace-cell is-highlight">
+            <div class="pace-val">~1 Month</div>
+            <div class="pace-desc">Finish even with a busy daily schedule</div>
+          </div>
+          <div class="pace-cell">
+            <div class="pace-val">~200 mins</div>
+            <div class="pace-desc">Focused lecture content across 8 modules</div>
+          </div>
+          <div class="pace-cell">
+            <div class="pace-val">~2 hrs / lab</div>
+            <div class="pace-desc">Average time per hands-on activity (4 labs)</div>
+          </div>
+          <div class="pace-cell">
+            <div class="pace-val">~1 day / project</div>
+            <div class="pace-desc">Per industry-relevant AI agent (3 projects)</div>
+          </div>
+        </div>
+
+        <!-- Zero-Cognitive-Load Pillar Filter (Swaps cleanly — no greying out) -->
+        <div class="pillar-filter-bar">
+          <div class="pillar-filters" role="tablist" aria-label="Filter curriculum view">
+            <button class="pillar-btn active" data-filter="all" type="button" role="tab" aria-selected="true">
+              Full 0 → 1 Journey (15)
+            </button>
+            <button class="pillar-btn" data-filter="lecture" type="button" role="tab" aria-selected="false">
+              <span class="pillar-dot dot-lecture"></span>
+              Lectures (8)
+            </button>
+            <button class="pillar-btn" data-filter="lab" type="button" role="tab" aria-selected="false">
+              <span class="pillar-dot dot-lab"></span>
+              Hands-on Activities (4)
+            </button>
+            <button class="pillar-btn" data-filter="project" type="button" role="tab" aria-selected="false">
+              <span class="pillar-dot dot-project"></span>
+              Industry-Relevant Projects (3)
+            </button>
+          </div>
+          <span class="filter-hint" id="filterHint">Showing full 0 → 1 progression</span>
+        </div>
+
+        <!-- Stage Jump Bar (Visible only in Full 0 -> 1 Journey view) -->
+        <div class="elevation-nodes" id="stageJumpBar">
+          <button class="elevation-node-btn is-active" data-jump="stage-0" type="button">
+            <div class="elevation-coord">0.0 · SETUP</div>
+            <div class="elevation-name">Colab &amp; First API</div>
+          </button>
+          <button class="elevation-node-btn" data-jump="stage-1" type="button">
+            <div class="elevation-coord">0.25 · LLMs</div>
+            <div class="elevation-name">LLMs &amp; Action Plans</div>
+          </button>
+          <button class="elevation-node-btn" data-jump="stage-2" type="button">
+            <div class="elevation-coord">0.50 · CORE ML</div>
+            <div class="elevation-name">ML &amp; Self-Driving Lab</div>
+          </button>
+          <button class="elevation-node-btn" data-jump="stage-3" type="button">
+            <div class="elevation-coord">0.75 · GENAI</div>
+            <div class="elevation-name">Media &amp; AI Coding</div>
+          </button>
+          <button class="elevation-node-btn" data-jump="stage-4" type="button">
+            <div class="elevation-coord">1.0 · AGENTS</div>
+            <div class="elevation-name">3 Agent Projects</div>
+          </button>
+        </div>
+
+        <!-- FOCUSED VIEW (Renders ONLY matching items when Lectures / Labs / Projects tab is clicked) -->
+        <div class="focused-view" id="focusedView">
+          <div class="focused-grid" id="focusedGrid"></div>
+        </div>
+
+        <!-- 0 -> 1 CONNECTED SPINE (Published 15 modules / 98 chapters) -->
+        <div class="journey-spine" id="journeySpine">
+
+          <!-- STAGE 0.0 -->
+          <article class="journey-stage" id="stage-0">
+            <div class="stage-marker">0.0</div>
+            <div class="stage-head">
+              <div class="stage-head-left">
+                <span class="stage-kicker">Stage 01 · Environment &amp; Readiness</span>
+                <h3>Zero to First Live AI Call</h3>
+                <span class="stage-outcome">Set up Google Colab, pick the right model, and ship your first working API
+                  request.</span>
+              </div>
+              <span class="stage-meta-pill">2 Modules · 8 Chapters</span>
+            </div>
+
+            <div class="stage-lanes">
+              <div class="stage-lane">
+                <div class="lane-label is-lecture">
+                  <span class="pillar-dot dot-lecture"></span> Lecture
+                </div>
+                <div class="module-node" data-type="lecture" data-stage="Stage 01 · Setup">
+                  <div class="module-node-top">
+                    <div class="module-node-title">Setting Things Up (Google Colab for Beginners)</div>
+                    <span class="module-ch">4 ch</span>
+                  </div>
+                  <div class="module-node-sub">Google Colab walkthrough, choosing the right model, first API call, and
+                    starter code.</div>
+                </div>
+              </div>
+
+              <div class="stage-lane">
+                <div class="lane-label is-lab">
+                  <span class="pillar-dot dot-lab"></span> Hands-on Activity
+                </div>
+                <div class="module-node" data-type="lab" data-stage="Stage 01 · Setup">
+                  <div class="module-node-top">
+                    <div class="module-node-title">Basic Python Coding Exercise</div>
+                    <span class="module-ch">4 ch</span>
+                  </div>
+                  <div class="module-node-sub">Warm up core Python fluency inside Colab so coding never slows you down
+                    later.</div>
+                </div>
+              </div>
+
+              <div class="stage-lane">
+                <div class="lane-label is-project">
+                  <span class="pillar-dot dot-project"></span> Stage Output
+                </div>
+                <div class="milestone-box">
+                  <span class="milestone-box-tag">Checkpoint 0.0 Unlocked</span>
+                  <div class="milestone-box-text">Live Colab workspace + working LLM API starter script ready to build
+                    on.</div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- STAGE 0.25 -->
+          <article class="journey-stage" id="stage-1">
+            <div class="stage-marker">0.25</div>
+            <div class="stage-head">
+              <div class="stage-head-left">
+                <span class="stage-kicker">Stage 02 · LLM Foundations</span>
+                <h3>LLM Fluency &amp; Structured Workflows</h3>
+                <span class="stage-outcome">Understand how modern LLMs behave and turn messy messages into reliable
+                  action plans.</span>
+              </div>
+              <span class="stage-meta-pill">2 Modules · 13 Chapters</span>
+            </div>
+
+            <div class="stage-lanes">
+              <div class="stage-lane">
+                <div class="lane-label is-lecture">
+                  <span class="pillar-dot dot-lecture"></span> Lecture
+                </div>
+                <div class="module-node" data-type="lecture" data-stage="Stage 02 · LLMs">
+                  <div class="module-node-top">
+                    <div class="module-node-title">LLMs 101</div>
+                    <span class="module-ch">9 ch</span>
+                  </div>
+                  <div class="module-node-sub">Tokens, context windows, reasoning behavior, and how to engineer
+                    dependable LLM outputs.</div>
+                </div>
+              </div>
+
+              <div class="stage-lane">
+                <div class="lane-label is-lab">
+                  <span class="pillar-dot dot-lab"></span> Hands-on Activity
+                </div>
+                <div class="module-node" data-type="lab" data-stage="Stage 02 · LLMs">
+                  <div class="module-node-top">
+                    <div class="module-node-title">Messages to Action Plan</div>
+                    <span class="module-ch">4 ch</span>
+                  </div>
+                  <div class="module-node-sub">Convert raw, unstructured message threads into clean, prioritized
+                    execution plans.</div>
+                </div>
+              </div>
+
+              <div class="stage-lane">
+                <div class="lane-label is-project">
+                  <span class="pillar-dot dot-project"></span> Stage Output
+                </div>
+                <div class="milestone-box">
+                  <span class="milestone-box-tag">Checkpoint 0.25 Unlocked</span>
+                  <div class="milestone-box-text">Practical LLM intuition—able to engineer structured text workflows
+                    beyond basic chat.</div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- STAGE 0.50 -->
+          <article class="journey-stage" id="stage-2">
+            <div class="stage-marker">0.50</div>
+            <div class="stage-head">
+              <div class="stage-head-left">
+                <span class="stage-kicker">Stage 03 · Core Machine Learning</span>
+                <h3>How Models Actually Learn</h3>
+                <span class="stage-outcome">Go under the hood of ML: visualize gradient descent and apply ML basics to
+                  self-driving cars.</span>
+              </div>
+              <span class="stage-meta-pill">3 Modules · 25 Chapters</span>
+            </div>
+
+            <div class="stage-lanes">
+              <div class="stage-lane">
+                <div class="lane-label is-lecture">
+                  <span class="pillar-dot dot-lecture"></span> Lecture
+                </div>
+                <div class="module-node" data-type="lecture" data-stage="Stage 03 · Core ML">
+                  <div class="module-node-top">
+                    <div class="module-node-title">Machine Learning Concepts</div>
+                    <span class="module-ch">15 ch</span>
+                  </div>
+                  <div class="module-node-sub">Intuition on data, features, training loops, evaluation, overfitting, and
+                    generalization.</div>
+                </div>
+              </div>
+
+              <div class="stage-lane">
+                <div class="lane-label is-lab">
+                  <span class="pillar-dot dot-lab"></span> Hands-on Activities
+                </div>
+                <div class="module-node" data-type="lab" data-stage="Stage 03 · Core ML">
+                  <div class="module-node-top">
+                    <div class="module-node-title">Gradient Descent</div>
+                    <span class="module-ch">3 ch</span>
+                  </div>
+                  <div class="module-node-sub">Interactive optimization mechanics—see loss surfaces and parameter
+                    convergence live.</div>
+                </div>
+                <div class="module-node" data-type="lab" data-stage="Stage 03 · Core ML">
+                  <div class="module-node-top">
+                    <div class="module-node-title">Self-Driving Cars (ML Basics)</div>
+                    <span class="module-ch">7 ch</span>
+                  </div>
+                  <div class="module-node-sub">Apply core ML fundamentals hands-on to an autonomous driving decision
+                    scenario.</div>
+                </div>
+              </div>
+
+              <div class="stage-lane">
+                <div class="lane-label is-project">
+                  <span class="pillar-dot dot-project"></span> Stage Output
+                </div>
+                <div class="milestone-box">
+                  <span class="milestone-box-tag">Checkpoint 0.50 Unlocked</span>
+                  <div class="milestone-box-text">True first-principles ML clarity—able to explain how models learn and
+                    why they fail.</div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- STAGE 0.75 -->
+          <article class="journey-stage" id="stage-3">
+            <div class="stage-marker">0.75</div>
+            <div class="stage-head">
+              <div class="stage-head-left">
+                <span class="stage-kicker">Stage 04 · Multimodal GenAI &amp; AI-Native Coding</span>
+                <h3>Image, Video &amp; AI in Software Engineering</h3>
+                <span class="stage-outcome">Understand how visual GenAI is adopted in industry and upgrade how you build
+                  software with AI.</span>
+              </div>
+              <span class="stage-meta-pill">4 Modules · 24 Chapters</span>
+            </div>
+
+            <div class="stage-lanes">
+              <div class="stage-lane">
+                <div class="lane-label is-lecture">
+                  <span class="pillar-dot dot-lecture"></span> Visual GenAI Lectures
+                </div>
+                <div class="module-node" data-type="lecture" data-stage="Stage 04 · GenAI">
+                  <div class="module-node-top">
+                    <div class="module-node-title">Image Generation</div>
+                    <span class="module-ch">5 ch</span>
+                  </div>
+                  <div class="module-node-sub">How diffusion models generate and control high-fidelity visuals.</div>
+                </div>
+                <div class="module-node" data-type="lecture" data-stage="Stage 04 · GenAI">
+                  <div class="module-node-top">
+                    <div class="module-node-title">Image Generation: Industry &amp; Adoption</div>
+                    <span class="module-ch">6 ch</span>
+                  </div>
+                  <div class="module-node-sub">Real product, design, and commercial workflows adopting visual GenAI.
+                  </div>
+                </div>
+              </div>
+
+              <div class="stage-lane">
+                <div class="lane-label is-lecture">
+                  <span class="pillar-dot dot-lecture"></span> Video &amp; Engineering Lectures
+                </div>
+                <div class="module-node" data-type="lecture" data-stage="Stage 04 · GenAI">
+                  <div class="module-node-top">
+                    <div class="module-node-title">Video Generation</div>
+                    <span class="module-ch">6 ch</span>
+                  </div>
+                  <div class="module-node-sub">Modern video synthesis architectures and practical creative pipelines.
+                  </div>
+                </div>
+                <div class="module-node" data-type="lecture" data-stage="Stage 04 · GenAI">
+                  <div class="module-node-top">
+                    <div class="module-node-title">AI in Software Engineering</div>
+                    <span class="module-ch">7 ch</span>
+                  </div>
+                  <div class="module-node-sub">Use AI as a serious engineering multiplier—architecture, debugging, and
+                    shipping velocity.</div>
+                </div>
+              </div>
+
+              <div class="stage-lane">
+                <div class="lane-label is-project">
+                  <span class="pillar-dot dot-project"></span> Stage Output
+                </div>
+                <div class="milestone-box">
+                  <span class="milestone-box-tag">Checkpoint 0.75 Unlocked</span>
+                  <div class="milestone-box-text">Full-spectrum GenAI fluency across text, image, video, and AI-assisted
+                    software engineering.</div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- STAGE 1.0 -->
+          <article class="journey-stage stage-final" id="stage-4">
+            <div class="stage-marker">1.0</div>
+            <div class="stage-head">
+              <div class="stage-head-left">
+                <span class="stage-kicker">Stage 05 · Autonomous AI Agents (Capstone Track)</span>
+                <h3>Build 3 Industry-Relevant AI Agents</h3>
+                <span class="stage-outcome">Move beyond single prompts—design multi-step, tool-using agents that
+                  increase your market value.</span>
+              </div>
+              <span class="stage-meta-pill">4 Modules · 28 Chapters</span>
+            </div>
+
+            <div class="stage-lanes">
+              <div class="stage-lane">
+                <div class="lane-label is-lecture">
+                  <span class="pillar-dot dot-lecture"></span> Lecture
+                </div>
+                <div class="module-node" data-type="lecture" data-stage="Stage 05 · Agents">
+                  <div class="module-node-top">
+                    <div class="module-node-title">Agents Architecture</div>
+                    <span class="module-ch">11 ch</span>
+                  </div>
+                  <div class="module-node-sub">Reasoning loops, tool calling, memory, state management, and failure
+                    handling in real agentic systems.</div>
+                </div>
+              </div>
+
+              <div class="stage-lane">
+                <div class="lane-label is-project">
+                  <span class="pillar-dot dot-project"></span> Industry-Relevant Projects #1 &amp; #2
+                </div>
+                <div class="module-node" data-type="project" data-stage="Stage 05 · Project 01">
+                  <div class="module-node-top">
+                    <div class="module-node-title">Build a News Intelligence AI Agent</div>
+                    <span class="module-ch">8 ch</span>
+                  </div>
+                  <div class="module-node-sub">Autonomous agent that searches live news, verifies sources, and
+                    synthesizes structured briefings.</div>
+                </div>
+                <div class="module-node" data-type="project" data-stage="Stage 05 · Project 02">
+                  <div class="module-node-top">
+                    <div class="module-node-title">Build an Adaptive Learner Agent</div>
+                    <span class="module-ch">4 ch</span>
+                  </div>
+                  <div class="module-node-sub">Dynamic AI tutor that tracks understanding and adapts explanations and
+                    questions in real time.</div>
+                </div>
+              </div>
+
+              <div class="stage-lane">
+                <div class="lane-label is-project">
+                  <span class="pillar-dot dot-project"></span> Industry-Relevant Project #3
+                </div>
+                <div class="module-node" data-type="project" data-stage="Stage 05 · Project 03">
+                  <div class="module-node-top">
+                    <div class="module-node-title">Build a Document Review Agent</div>
+                    <span class="module-ch">5 ch</span>
+                  </div>
+                  <div class="module-node-sub">
+                    Business-ready document automation pipeline extracting validated, structured outputs from
+                    unstructured files—your flagship portfolio capstone.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. VISUAL PROOF & RESUME IMPACT -->
+    <section class="proof-section" id="proof">
+      <div class="container">
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          Visual Proof of Work
+        </div>
+        <h2 class="section-heading">Understand Deeply. Build real proof.</h2>
+        <p class="section-lead">
+          Recruiters skip generic course certificates. You walk away with interactive visuals, clean codebases, and
+          recruiter-ready resume bullets you can defend line by line.
+        </p>
+
+        <div class="proof-pillars">
+          <div class="pillar-box">
+            <h3>Learn the right way</h3>
+            <p>Intuition before syntax. Every concept is tied directly to a system you build immediately after.</p>
+          </div>
+          <div class="pillar-box">
+            <h3>Understand it well</h3>
+            <p>No copy-paste wrappers. Handle deep follow-up questions in technical rounds with genuine confidence.</p>
+          </div>
+          <div class="pillar-box">
+            <h3>Create visual proof</h3>
+            <p>Ship interactive visualizers, agent interfaces, and documented repos people can actually see and test.
+            </p>
+          </div>
+        </div>
+
+        <!-- Visual Proof: 1) Resume Jump + 2) GitHub Portfolio -->
+        <div class="visual-showcase">
+          <!-- SLOT 1: RESUME DELTA GRAPHIC -->
+          <div class="browser-frame">
+            <div class="browser-bar">
+              <div class="browser-dots"><span></span><span></span><span></span></div>
+              <span class="browser-label-highlight">Resume Change</span>
+            </div>
+            <img src="./assets/resume-delta.jpg"
+              alt="Resume Before vs After Inspire AI — Generic AI lines vs 3 interview-ready AI Agent projects"
+              loading="lazy">
+            <div class="proof-caption">
+              <strong>Resume Impact:</strong> Turn vague AI interest into 3 concrete, defensible AI Agent projects on
+              your resume.
+            </div>
+          </div>
+
+          <!-- SLOT 2: GITHUB PROOF GRAPHIC -->
+          <div class="browser-frame">
+            <div class="browser-bar">
+              <div class="browser-dots"><span></span><span></span><span></span></div>
+              <span class="browser-label-highlight">GitHub Proof</span>
+            </div>
+            <img src="./assets/github-proof.jpg"
+              alt="GitHub Portfolio Preview — Pinned News Intelligence, Adaptive Learner, and Document Review AI Agent repositories"
+              loading="lazy">
+            <div class="proof-caption">
+              <strong>GitHub Impact:</strong> Give hiring managers clean code, architecture READMEs, and live demos
+              they can inspect in 30 seconds.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. DOs & DON'Ts: OUR THESIS -->
+    <section class="thesis-section" id="thesis">
+      <div class="container">
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          Our Thesis
+        </div>
+        <h2 class="section-heading">Chasing tools and certificates won't get you hired.</h2>
+        <p class="section-lead">
+          AI is resetting what companies value in engineers. The gap between staying stuck and accelerating comes down
+          to how you spend your learning hours.
+        </p>
+
+        <div class="dos-donts-grid">
+          <div class="thesis-col dont">
+            <div class="thesis-col-head">
+              <span>Don't</span>
+              <span>The Commodity Trap</span>
+            </div>
+            <ul class="thesis-list">
+              <li>
+                <span class="thesis-icon">✕</span>
+                <div>
+                  <div class="thesis-item-title">Chase every new AI tool &amp; prompt thread</div>
+                  <div class="thesis-item-desc">Tools churn every quarter. Surface-level tricks won't survive a real
+                    technical interview.</div>
+                </div>
+              </li>
+              <li>
+                <span class="thesis-icon">✕</span>
+                <div>
+                  <div class="thesis-item-title">Binge 40-hour passive video playlists</div>
+                  <div class="thesis-item-desc">Watching tutorials feels productive, but leaves you blank when asked to
+                    design a system.</div>
+                </div>
+              </li>
+              <li>
+                <span class="thesis-icon">✕</span>
+                <div>
+                  <div class="thesis-item-title">Stack generic completion certificates</div>
+                  <div class="thesis-item-desc">Hiring managers scroll past certificates when there's no code or working
+                    demo behind them.</div>
+                </div>
+              </li>
+              <li>
+                <span class="thesis-icon">✕</span>
+                <div>
+                  <div class="thesis-item-title">Treat LLMs and models as magic black boxes</div>
+                  <div class="thesis-item-desc">API wrappers are easy to replace; engineers who can debug failure modes
+                    are not.</div>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="thesis-col do">
+            <div class="thesis-col-head">
+              <span>Do</span>
+              <span>The High-Leverage Path</span>
+            </div>
+            <ul class="thesis-list">
+              <li>
+                <span class="thesis-icon">✓</span>
+                <div>
+                  <div class="thesis-item-title">Master durable first-principles foundations</div>
+                  <div class="thesis-item-desc">Understand data, optimization, transformers, and agent loops—so any new
+                    framework takes a day to pick up.</div>
+                </div>
+              </li>
+              <li>
+                <span class="thesis-icon">✓</span>
+                <div>
+                  <div class="thesis-item-title">Learn by building guided, real-world systems</div>
+                  <div class="thesis-item-desc">Short concept lessons followed immediately by hands-on implementation
+                    cement real skill.</div>
+                </div>
+              </li>
+              <li>
+                <span class="thesis-icon">✓</span>
+                <div>
+                  <div class="thesis-item-title">Publish visual, verifiable proof of work</div>
+                  <div class="thesis-item-desc">Give recruiters clickable demos, clean GitHub repos, and concrete
+                    engineering metrics.</div>
+                </div>
+              </li>
+              <li>
+                <span class="thesis-icon">✓</span>
+                <div>
+                  <div class="thesis-item-title">Build depth you can defend in the room</div>
+                  <div class="thesis-item-desc">Lead architecture conversations and answer "why did you build it this
+                    way?" with clarity.</div>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Compact Market Signals -->
+        <div class="signal-strip">
+          <div class="signal-item">
+            <div class="signal-num">53%</div>
+            <div class="signal-text">Higher median pay for AI-skilled engineering roles in India.</div>
+          </div>
+          <div class="signal-item">
+            <div class="signal-num">70%</div>
+            <div class="signal-text">Of job skills expected to shift by 2030 — LinkedIn Workforce Report.</div>
+          </div>
+          <div class="signal-item">
+            <div class="signal-num">33%</div>
+            <div class="signal-text">Year-over-year growth in India's AI hiring — Stanford HAI 2025.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. TESTIMONIALS -->
+    <section class="testimonials-section" id="reviews">
+      <div class="container">
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          Learner Outcomes
+        </div>
+        <h2 class="section-heading">Real engineers. Real offers.</h2>
+        <p class="section-lead">
+          Unedited feedback from engineers who built the projects and took them straight into interviews.
+        </p>
+
+        <div class="testimonials-grid">
+          <div class="review-card">
+            <p class="review-quote">
+              “Helped me <strong>add three solid projects to my resume</strong>. The modules prepared me for the exact
+              follow-up questions interviewers asked. Loved the end-to-end nature. 10/10 recommended.”
+            </p>
+            <div class="review-author">
+              <div>
+                <div class="review-name">Seemant Achari</div>
+                <div class="review-context">SDE → ML Path</div>
+              </div>
+              <span class="company-pill">Apple</span>
+            </div>
+          </div>
+
+          <div class="video-review-card">
+            <div class="video-aspect">
+              <iframe loading="lazy"
+                src="https://www.youtube.com/embed/2-s5aYcrAJ4?playsinline=1&amp;modestbranding=1&amp;rel=0"
+                title="Inspire AI Student Video Testimonial"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen></iframe>
+            </div>
+            <div class="video-review-meta">
+              <strong>Learner Spotlight</strong>
+              <span>VIDEO STORY</span>
+            </div>
+          </div>
+
+          <div class="review-card">
+            <p class="review-quote">
+              “Every other resource was either too shallow or overwhelming—this <strong>made everything
+                intuitive</strong>
+              in a short time. It was my game-changer for cracking a Day 1 interview.”
+            </p>
+            <div class="review-author">
+              <div>
+                <div class="review-name">Khushi Verma</div>
+                <div class="review-context">Day 1 Placement</div>
+              </div>
+              <span class="company-pill">Goldman Sachs</span>
+            </div>
+          </div>
+
+          <div class="review-card">
+            <p class="review-quote">
+              “I started with zero ML knowledge, completed the project, and added it to my resume. In my Flipkart
+              interview, <strong>they asked heavily about this project—and I got the offer</strong>.”
+            </p>
+            <div class="review-author">
+              <div>
+                <div class="review-name">Anwesha Ghosh</div>
+                <div class="review-context">Supply Chain &amp; PM</div>
+              </div>
+              <span class="company-pill">Flipkart</span>
+            </div>
+          </div>
+
+          <div class="review-card">
+            <p class="review-quote">
+              “Felt like <strong>hitting a reset button on my fundamentals</strong>—not rushed, not shallow. I felt
+              fully prepared no matter what the interviews threw at me.”
+            </p>
+            <div class="review-author">
+              <div>
+                <div class="review-name">Akshat Ansh Nayak</div>
+                <div class="review-context">3 yrs ML Experience</div>
+              </div>
+              <span class="company-pill">Accenture</span>
+            </div>
+          </div>
+
+          <div class="review-card">
+            <p class="review-quote">
+              “A <strong>complete game-changer</strong> for interview prep. Delivered both the big picture and the
+              important engineering details without the overwhelm.”
+            </p>
+            <div class="review-author">
+              <div>
+                <div class="review-name">Priyanshu Shaw</div>
+                <div class="review-context">Landed Offer</div>
+              </div>
+              <span class="company-pill">Zepto</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. ENROLL + COMPACT FAQ -->
+    <section class="enroll-section" id="enroll">
+      <div class="container">
+        <div class="enroll-header">
+          <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            Enroll
+          </div>
+          <h2 class="section-heading">One investment. Proof that lasts.</h2>
+          <p class="section-lead">
+            Here is the full breakdown of everything included inside Inspire AI.
+          </p>
+        </div>
+
+        <div class="enroll-grid">
+
+          <!-- Value Breakdown Offer Card -->
+          <div class="value-card">
+            <div class="value-card-head">
+              <span>Included Deliverable</span>
+              <span>Estimated Value</span>
+            </div>
+
+            <div class="value-rows">
+              <div class="value-row">
+                <div>
+                  <div class="value-row-title">8 Focused Core Lecture Modules (~200 mins)</div>
+                  <div class="value-row-sub">Intuition-first foundations across LLMs, ML, GenAI, AI coding &amp; Agents.
+                  </div>
+                </div>
+                <span class="value-row-amt" data-value="lectures">₹2,999</span>
+              </div>
+
+              <div class="value-row">
+                <div>
+                  <div class="value-row-title">3 Industry-Relevant AI Agent Projects</div>
+                  <div class="value-row-sub">News Intelligence, Adaptive Learner &amp; Document Review Agents with full
+                    code.</div>
+                </div>
+                <span class="value-row-amt" data-value="projects">₹5,000</span>
+              </div>
+
+              <div class="value-row">
+                <div>
+                  <div class="value-row-title">4 Hands-on Coding Activities &amp; Labs</div>
+                  <div class="value-row-sub">Colab Python warm-up, Action Plan workflow, Gradient Descent &amp;
+                    Self-Driving ML.</div>
+                </div>
+                <span class="value-row-amt" data-value="quizzes">₹2,000</span>
+              </div>
+
+              <div class="value-row">
+                <div>
+                  <div class="value-row-title">Resume &amp; Online Showcasing Guidance</div>
+                  <div class="value-row-sub">Step-by-step instructions to present your projects on Resume, LinkedIn
+                    &amp; GitHub.</div>
+                </div>
+                <span class="value-row-amt" data-value="resume">₹2,000</span>
+              </div>
+            </div>
+
+            <div class="value-card-footer">
+              <div class="value-totals-row">
+                <div>
+                  <div class="value-total-label">Total Combined Value</div>
+                  <div class="value-combined-strike" data-value="total">₹11,999</div>
+                </div>
+                <div style="text-align:right;">
+                  <div class="value-total-label is-green">Enroll Now For Only</div>
+                  <div class="value-offer-price">
+                    <span class="value-offer-current" data-price="current">₹1,999</span>
+                    <span class="value-offer-orig" data-price="original">₹4,499</span>
+                  </div>
+                </div>
+              </div>
+
+              <a href="https://inspireai.freshlearn.com/checkout/Course/40017"
+                class="btn btn-light btn-lg pricing-cta checkout-link">
+                Enroll Now — <span data-price="current">₹1,999</span>
+                <span class="old-price" data-price="original">₹4,499</span>
+                <span class="btn-arrow">→</span>
+              </a>
+
+              <div class="pricing-guarantee" id="priceSave">
+                You save ₹2,500 · Secure checkout · 7-Day Money-Back Guarantee
+              </div>
+            </div>
+          </div>
+
+          <!-- Compact FAQ -->
+          <div class="faq-col">
+            <div class="eyebrow">
+              <span class="eyebrow-dot"></span>
+              Questions
+            </div>
+            <h3>Straight answers.</h3>
+            <p class="faq-col-sub">Everything you need to know before joining.</p>
+
+            <div class="faq-list">
+              <div class="faq-item">
+                <button class="faq-question" type="button">
+                  Do I need an ML or math background?
+                  <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-answer-wrapper">
+                  <div class="faq-answer">
+                    No ML background or heavy math required. Basic programming comfort (Python or JavaScript) is
+                    recommended—we teach the AI layer from first principles and guide every build.
+                  </div>
+                </div>
+              </div>
+
+              <div class="faq-item">
+                <button class="faq-question" type="button">
+                  I already code. Is this too basic?
+                  <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-answer-wrapper">
+                  <div class="faq-answer">
+                    No. This isn't a programming basics course—it teaches the AI layer: training models, diffusion
+                    pipelines, multi-step agents, and turning them into interview-ready portfolio proof.
+                  </div>
+                </div>
+              </div>
+
+              <div class="faq-item">
+                <button class="faq-question" type="button">
+                  How much time does it take per week?
+                  <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-answer-wrapper">
+                  <div class="faq-answer">
+                    Roughly 200 minutes of focused lectures, hands-on activities that take a couple of hours each, and
+                    3 projects that take about a day each. Most learners—whether working full-time or in college—finish
+                    comfortably in ~1 month even with a busy daily schedule.
+                  </div>
+                </div>
+              </div>
+
+              <div class="faq-item">
+                <button class="faq-question" type="button">
+                  Why learn from Priyam specifically?
+                  <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-answer-wrapper">
+                  <div class="faq-answer">
+                    Priyam builds AI at Google today and made the exact transition himself—from Aerospace at IIT
+                    Kharagpur to Microsoft Research, AMEX AI/ML, and Google. Engineer first, educator second.
+                  </div>
+                </div>
+              </div>
+
+              <div class="faq-item">
+                <button class="faq-question" type="button">
+                  What if it isn't the right fit?
+                  <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-answer-wrapper">
+                  <div class="faq-answer">
+                    You're covered by a 7-day money-back guarantee. Email us within 7 days for a full refund—no
+                    friction.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL PUSH -->
+    <section class="final-band">
+      <div class="container">
+        <h2>Use the AI wave the right way.</h2>
+        <p>
+          Build real foundations, complete 4 hands-on labs, and ship 3 industry-relevant AI projects in a month—so you
+          walk into interviews with real proof.
+        </p>
+        <a href="https://inspireai.freshlearn.com/checkout/Course/40017" class="btn btn-light btn-lg checkout-link">
+          Start Building Today — <span data-price="current">₹1,999</span>
+          <span class="old-price" data-price="original">₹4,499</span>
+          <span class="btn-arrow">→</span>
+        </a>
+        <div class="final-meta">
+          7-Day Money-Back Guarantee · Self-Paced · 1,000+ Engineers Trained
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <a href="#" class="nav-logo">
+          <span class="nav-logo-mark"></span>
+          Build with Priyam
+        </a>
+
+        <div class="footer-links">
+          <a href="#about">About</a>
+          <a href="#curriculum">Curriculum</a>
+          <a href="#proof">Visual Proof</a>
+          <a href="#thesis">Thesis</a>
+          <a href="https://inspireai.freshlearn.com/checkout/Course/40017" class="checkout-link">Enroll</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Build with Priyam · Inspire AI by Priyam Dalmia (IIT Kharagpur · AI Research @ Google)</span>
+        <span>Questions? <a href="mailto:priyam.dalmia.kgp@gmail.com">priyam.dalmia.kgp@gmail.com</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /*
+      ===================================================
+      MARKET CONFIGURATION (India default / ?market=global)
+      ===================================================
+    */
+    const MARKET_CONFIG = {
+      in: {
+        currentPrice: '₹1,999',
+        originalPrice: '₹4,499',
+        saveAmount: '₹2,500',
+        checkout: 'https://inspireai.freshlearn.com/checkout/Course/40017',
+        valueStack: {
+          lectures: '₹2,999',
+          projects: '₹5,000',
+          quizzes: '₹2,000',
+          resume: '₹2,000',
+          total: '₹11,999'
+        }
+      },
+      global: {
+        currentPrice: '$99',
+        originalPrice: '$149',
+        saveAmount: '$50',
+        checkout: 'https://inspireai.freshlearn.com/checkout/Course/42672',
+        valueStack: {
+          lectures: '$75',
+          projects: '$125',
+          quizzes: '$49',
+          resume: '$50',
+          total: '$299'
+        }
+      }
+    };
+
+    function getMarket() {
+      const params = new URLSearchParams(window.location.search);
+      const requested = (params.get('market') || '').toLowerCase();
+      const globalAliases = ['global', 'international', 'intl', 'usd'];
+      return globalAliases.includes(requested) ? 'global' : 'in';
+    }
+
+    function applyMarket() {
+      const market = getMarket();
+      const config = MARKET_CONFIG[market];
+      document.body.dataset.market = market;
+
+      document.querySelectorAll('[data-price="current"]').forEach(el => {
+        el.textContent = config.currentPrice;
+      });
+
+      document.querySelectorAll('[data-price="original"]').forEach(el => {
+        el.textContent = config.originalPrice;
+      });
+
+      document.querySelectorAll('.checkout-link').forEach(link => {
+        link.href = config.checkout;
+      });
+
+      document.querySelectorAll('[data-value]').forEach(el => {
+        const key = el.dataset.value;
+        if (config.valueStack && config.valueStack[key]) {
+          el.textContent = config.valueStack[key];
+        }
+      });
+
+      const priceSave = document.getElementById('priceSave');
+      if (priceSave) {
+        priceSave.textContent = `You save ${config.saveAmount} · Secure checkout · 7-Day Money-Back Guarantee`;
+      }
+
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({
+        event: 'market_view',
+        market: market,
+        display_currency: market === 'global' ? 'USD' : 'INR'
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      applyMarket();
+
+      // 0 -> 1 Elevation Curve Stage Jump
+      const jumpButtons = document.querySelectorAll('.elevation-node-btn');
+      const journeyStages = document.querySelectorAll('.journey-stage');
+
+      jumpButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const targetId = btn.dataset.jump;
+          const targetEl = document.getElementById(targetId);
+
+          jumpButtons.forEach(b => b.classList.remove('is-active'));
+          btn.classList.add('is-active');
+
+          journeyStages.forEach(s => s.classList.remove('is-highlighted'));
+          if (targetEl) {
+            targetEl.classList.add('is-highlighted');
+            const navOffset = 88;
+            const y = targetEl.getBoundingClientRect().top + window.pageYOffset - navOffset;
+            window.scrollTo({ top: y, behavior: 'smooth' });
+          }
+        });
+      });
+
+      // Zero-clutter Pillar Filter (Shows ONLY matching items — no greying out)
+      const pillarButtons = document.querySelectorAll('.pillar-btn');
+      const journeySpine = document.getElementById('journeySpine');
+      const stageJumpBar = document.getElementById('stageJumpBar');
+      const focusedView = document.getElementById('focusedView');
+      const focusedGrid = document.getElementById('focusedGrid');
+      const filterHint = document.getElementById('filterHint');
+      const sourceNodes = Array.from(document.querySelectorAll('#journeySpine .module-node'));
+
+      const FILTER_META = {
+        all: { hint: 'Showing full 0 → 1 progression' },
+        lecture: { hint: 'Showing all 8 lecture modules · ~200 mins total', label: 'Lecture', time: '~25 mins avg' },
+        lab: { hint: 'Showing all 4 hands-on activities · ~2 hrs each', label: 'Hands-on Activity', time: '~2 hrs avg' },
+        project: { hint: 'Showing all 3 industry-relevant AI projects · ~1 day each', label: 'Industry-Relevant Project', time: '~1 day build' }
+      };
+
+      pillarButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const selected = btn.dataset.filter;
+
+          pillarButtons.forEach(b => {
+            b.classList.remove('active');
+            b.setAttribute('aria-selected', 'false');
+          });
+          btn.classList.add('active');
+          btn.setAttribute('aria-selected', 'true');
+
+          if (filterHint && FILTER_META[selected]) {
+            filterHint.textContent = FILTER_META[selected].hint;
+          }
+
+          if (selected === 'all') {
+            focusedView.classList.remove('is-visible');
+            journeySpine.classList.remove('is-hidden');
+            if (stageJumpBar) stageJumpBar.classList.remove('is-hidden');
+            return;
+          }
+
+          // Hide full spine & render ONLY matching cards cleanly
+          journeySpine.classList.add('is-hidden');
+          if (stageJumpBar) stageJumpBar.classList.add('is-hidden');
+
+          const matching = sourceNodes.filter(n => n.dataset.type === selected);
+          focusedGrid.className = 'focused-grid' + (selected === 'lab' ? ' is-two-col' : '');
+          focusedGrid.innerHTML = matching.map(node => {
+            const title = node.querySelector('.module-node-title').textContent;
+            const ch = node.querySelector('.module-ch').textContent;
+            const sub = node.querySelector('.module-node-sub').textContent;
+            const stage = node.dataset.stage || '';
+            const meta = FILTER_META[selected];
+            return `
+              <div class="focused-card" data-type="${selected}">
+                <div>
+                  <div class="focused-card-stage">${stage}</div>
+                  <h4>${title}</h4>
+                  <p>${sub}</p>
+                </div>
+                <div class="focused-card-foot">
+                  <span>${ch}</span>
+                  <span>${meta.time}</span>
+                </div>
+              </div>
+            `;
+          }).join('');
+
+          focusedView.classList.add('is-visible');
+        });
+      });
+
+      // FAQ Accordion
+      document.querySelectorAll('.faq-question').forEach(button => {
+        button.addEventListener('click', () => {
+          const item = button.parentElement;
+          const wrapper = button.nextElementSibling;
+          const isActive = item.classList.contains('active');
+
+          document.querySelectorAll('.faq-item').forEach(other => {
+            other.classList.remove('active');
+            const w = other.querySelector('.faq-answer-wrapper');
+            if (w) w.style.maxHeight = null;
+          });
+
+          if (!isActive) {
+            item.classList.add('active');
+            wrapper.style.maxHeight = wrapper.scrollHeight + 'px';
+          }
+        });
+      });
+
+      // Smooth scrolling
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+          const targetId = this.getAttribute('href');
+          if (!targetId || targetId === '#') return;
+          const target = document.querySelector(targetId);
+          if (!target) return;
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+
+      // Scroll progress indicator
+      const scrollIndicator = document.getElementById('scrollIndicator');
+      if (scrollIndicator) {
+        window.addEventListener('scroll', () => {
+          const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+          const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+          const scrolled = height > 0 ? (winScroll / height) * 100 : 0;
+          scrollIndicator.style.width = scrolled + '%';
+        }, { passive: true });
+      }
+    });
+  </script>
+
+</body>
+
+</html>
