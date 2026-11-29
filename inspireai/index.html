@@ -1455,10 +1455,10 @@
       color: rgba(255, 255, 255, 0.85);
     }
 
-    /* 3-Track Swimlane (Learn -> Practice -> Ship) */
+    /* 2-Track Swimlane (Learn -> Practice / Ship) */
     .stage-lanes {
       display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
+      grid-template-columns: 1fr 1fr;
     }
 
     .stage-lane {
@@ -2418,6 +2418,599 @@
         font-size: 2.5rem;
       }
     }
+    /* ─── V2 HERO PRICE ANCHOR & FAST CHECKOUT MODAL ─── */
+    .hero-price-anchor {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--ink-secondary);
+      margin-bottom: 14px;
+    }
+
+    .hero-price-anchor .anchor-strike {
+      text-decoration: line-through;
+      color: var(--ink-muted);
+    }
+
+    .hero-price-anchor .anchor-arrow {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .hero-price-anchor .anchor-now {
+      color: var(--accent-forest);
+      font-weight: 700;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 2px 8px;
+      border-radius: var(--radius-sm);
+    }
+
+    .checkout-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 10, 19, 0.72);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      z-index: 2000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .checkout-modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .checkout-modal {
+      width: 100%;
+      max-width: 440px;
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      border-top: 3px solid var(--accent);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 24px 60px rgba(9, 10, 19, 0.32);
+      overflow: hidden;
+      animation: modalSlideIn 0.18s ease-out;
+    }
+
+    @keyframes modalSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .checkout-modal-head {
+      padding: 18px 22px;
+      background: var(--bg-subtle);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .checkout-modal-title {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .checkout-modal-close {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink-secondary);
+      width: 32px;
+      height: 32px;
+      border-radius: var(--radius-sm);
+      font-size: 1.15rem;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .checkout-modal-close:hover {
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+
+    .checkout-order-summary {
+      padding: 14px 22px;
+      background: var(--bg-navy);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .checkout-order-name {
+      font-family: var(--font-display);
+      font-size: 0.98rem;
+      font-weight: 600;
+    }
+
+    .checkout-order-sub {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: rgba(255, 255, 255, 0.62);
+      margin-top: 2px;
+    }
+
+    .checkout-order-price {
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .checkout-order-price strong {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      color: var(--accent-bright);
+    }
+
+    .checkout-order-price span {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: rgba(255, 255, 255, 0.48);
+      text-decoration: line-through;
+    }
+
+    .checkout-modal-body {
+      padding: 20px 22px 22px;
+    }
+
+    .checkout-form {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .form-field label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-secondary);
+      margin-bottom: 6px;
+    }
+
+    .form-input {
+      width: 100%;
+      font-family: var(--font-body);
+      font-size: 0.96rem;
+      color: var(--ink);
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 11px 13px;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .form-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.14);
+    }
+
+    .phone-input-wrap {
+      display: flex;
+      align-items: stretch;
+    }
+
+    .phone-prefix {
+      display: inline-flex;
+      align-items: center;
+      padding: 0 12px;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-strong);
+      border-right: none;
+      border-radius: var(--radius-md) 0 0 var(--radius-md);
+    }
+
+    .phone-input-wrap .form-input {
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+    }
+
+    .field-hint {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      margin-top: 4px;
+    }
+
+    .checkout-status {
+      display: none;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.84rem;
+      line-height: 1.45;
+    }
+
+    .checkout-status.is-error {
+      display: block;
+      background: var(--danger-soft);
+      border: 1px solid #FECACA;
+      color: var(--danger);
+    }
+
+    .checkout-status.is-info {
+      display: block;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent-forest);
+    }
+
+    .checkout-submit-btn {
+      width: 100%;
+      margin-top: 4px;
+      font-size: 1rem;
+      padding: 14px 20px;
+    }
+
+    .checkout-submit-btn:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .checkout-trust-note {
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    @media (max-width: 520px) {
+      .checkout-modal-backdrop {
+        align-items: flex-end;
+        padding: 0;
+      }
+
+      .checkout-modal {
+        max-width: 100%;
+        border-radius: 12px 12px 0 0;
+        border-bottom: none;
+      }
+    }
+    /* Compact Tap-to-Expand Stage Rows + Detail Modal */
+    .stage-row-btn {
+      width: 100%;
+      appearance: none;
+      text-align: left;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px 20px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      position: relative;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.15s ease;
+    }
+
+    .stage-row-btn:hover {
+      border-color: var(--accent);
+      box-shadow: 0 6px 18px rgba(5, 150, 105, 0.08);
+      transform: translateY(-1px);
+    }
+
+    .stage-row-btn.stage-final {
+      background: var(--bg-navy);
+      border-color: #1E2235;
+      color: #FFFFFF;
+    }
+
+    .stage-row-btn.stage-final:hover {
+      border-color: var(--accent-bright);
+    }
+
+    .stage-row-main {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .stage-row-top {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .stage-row-title {
+      font-family: var(--font-display);
+      font-size: 1.08rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .stage-row-btn.stage-final .stage-row-title {
+      color: #FFFFFF;
+    }
+
+    .stage-row-sub {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--ink-muted);
+    }
+
+    .stage-row-btn.stage-final .stage-row-sub {
+      color: rgba(255, 255, 255, 0.58);
+    }
+
+    .stage-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .stage-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      font-weight: 500;
+      padding: 4px 9px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      color: var(--ink-secondary);
+    }
+
+    .stage-chip[data-type="lab"] {
+      background: #EFF6FF;
+      border-color: #BFDBFE;
+      color: #1E40AF;
+    }
+
+    .stage-chip[data-type="project"] {
+      background: rgba(16, 185, 129, 0.14);
+      border-color: rgba(16, 185, 129, 0.38);
+      color: #A7F3D0;
+    }
+
+    .stage-row-btn.stage-final .stage-chip[data-type="lecture"] {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.16);
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .stage-row-cta {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--accent-dark);
+      white-space: nowrap;
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      flex-shrink: 0;
+    }
+
+    .stage-row-btn.stage-final .stage-row-cta {
+      background: rgba(16, 185, 129, 0.16);
+      border-color: rgba(16, 185, 129, 0.4);
+      color: var(--accent-bright);
+    }
+
+    .focused-card {
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .focused-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    /* Curriculum Nested Detail Modal */
+    .stage-modal {
+      width: 100%;
+      max-width: 580px;
+      max-height: 86vh;
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      border-top: 3px solid var(--accent);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 24px 60px rgba(9, 10, 19, 0.32);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      animation: modalSlideIn 0.18s ease-out;
+    }
+
+    .stage-modal-head {
+      padding: 18px 22px;
+      background: var(--bg-navy);
+      color: #FFFFFF;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .stage-modal-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-bright);
+      margin-bottom: 4px;
+    }
+
+    .stage-modal-title {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      font-weight: 600;
+      line-height: 1.2;
+    }
+
+    .stage-modal-meta {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: rgba(255, 255, 255, 0.62);
+      margin-top: 4px;
+    }
+
+    .stage-modal-body {
+      padding: 20px 22px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .detail-item {
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--ink);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      background: var(--bg);
+    }
+
+    .detail-item[data-type="lab"] {
+      border-left-color: #1D4ED8;
+      background: #F8FAFF;
+    }
+
+    .detail-item[data-type="project"] {
+      border-left-color: #059669;
+      border-color: var(--accent-border);
+      border-left-width: 3px;
+      background: #F3FAF6;
+    }
+
+    .detail-item-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+
+    .detail-item-badge {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+    }
+
+    .detail-item[data-type="lab"] .detail-item-badge { color: #1D4ED8; }
+    .detail-item[data-type="project"] .detail-item-badge { color: var(--accent-dark); }
+
+    .detail-item h4 {
+      font-size: 1.02rem;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .detail-item p {
+      font-size: 0.88rem;
+      color: var(--ink-secondary);
+      line-height: 1.5;
+      margin-bottom: 8px;
+    }
+
+    .detail-topics {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 0.83rem;
+      color: var(--ink-secondary);
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .detail-topics li::before {
+      content: '› ';
+      font-family: var(--font-mono);
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .stage-modal-foot {
+      padding: 14px 22px;
+      background: var(--bg-subtle);
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .stage-nav-group {
+      display: flex;
+      gap: 8px;
+    }
+
+    .stage-nav-btn {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .stage-nav-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    @media (max-width: 720px) {
+      .stage-row-btn {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 14px 14px;
+        gap: 10px;
+      }
+
+      .stage-row-cta {
+        align-self: flex-start;
+      }
+
+      .stage-modal {
+        max-width: 100%;
+        max-height: 88vh;
+        border-radius: 12px 12px 0 0;
+        border-bottom: none;
+      }
+    }
   </style>
 </head>
 
@@ -2458,9 +3051,9 @@
         <a href="#reviews">Reviews</a>
       </nav>
 
-      <a href="https://inspireai.freshlearn.com/checkout/Course/40017" class="btn btn-primary btn-sm checkout-link">
-        Enroll · <span data-price="current">₹1,999</span>
-      </a>
+      <button type="button" class="btn btn-primary btn-sm" data-open-checkout>
+        Enroll Now – ₹1,999
+      </button>
     </div>
   </header>
 
@@ -2487,13 +3080,19 @@
               coding labs, and build 3 industry-relevant AI agent projects in a month, even with a busy daily schedule.
             </p>
 
+            <div class="hero-price-anchor">
+              <span>Launch Offer:</span>
+              <span class="anchor-strike">₹4,499</span>
+              <span class="anchor-arrow">→</span>
+              <span class="anchor-now">₹1,999</span>
+              <span>· Instant UPI / Card Checkout</span>
+            </div>
+
             <div class="hero-actions">
-              <a href="https://inspireai.freshlearn.com/checkout/Course/40017"
-                class="btn btn-primary btn-lg checkout-link">
-                Enroll Now — <span data-price="current">₹1,999</span>
-                <span class="old-price" data-price="original">₹4,499</span>
+              <button type="button" class="btn btn-primary btn-lg" data-open-checkout>
+                Enroll Now – ₹1,999
                 <span class="btn-arrow">→</span>
-              </a>
+              </button>
               <a href="#curriculum" class="btn btn-secondary btn-lg">
                 View Curriculum
               </a>
@@ -2520,27 +3119,6 @@
                   allowfullscreen></iframe>
               </div>
             </div>
-          </div>
-        </div>
-
-        <!-- 3-Step Core Promise -->
-        <div class="method-strip">
-          <div class="method-cell">
-            <div class="method-num">01 / FOUNDATIONS</div>
-            <h3>First-principles clarity</h3>
-            <p>Understand how ML, LLMs, diffusion, and agents actually work—without getting buried in heavy academic
-              math.</p>
-          </div>
-          <div class="method-cell">
-            <div class="method-num">02 / HANDS-ON WORK</div>
-            <h3>Build, don't binge</h3>
-            <p>Short focused lessons paired immediately with guided coding, visualizations, and intuition exercises.</p>
-          </div>
-          <div class="method-cell">
-            <div class="method-num">03 / INDUSTRY-RELEVANT PROJECTS</div>
-            <h3>Verifiable market value</h3>
-            <p>Ship 3 guided AI agent projects to GitHub &amp; LinkedIn with clear resume bullets recruiters respect.
-            </p>
           </div>
         </div>
       </div>
@@ -2627,28 +3205,9 @@
           <div>
             <div class="eyebrow">
               <span class="eyebrow-dot"></span>
-              The 0 → 1 Curriculum Map
+              The 0 → 1 Curriculum
             </div>
-            <h2 class="section-heading">From basic Python to shipping 3 AI agents.</h2>
-            <p class="section-lead">
-              Every live module in the exact order you take it—pairing concise lectures with hands-on coding labs and
-              3 industry-relevant AI agent projects.
-            </p>
-          </div>
-
-          <div class="journey-totals" aria-label="Published course breakdown">
-            <div class="journey-total-cell">
-              <div class="journey-total-num">8</div>
-              <div class="journey-total-label">Lectures · 63 ch</div>
-            </div>
-            <div class="journey-total-cell">
-              <div class="journey-total-num">4</div>
-              <div class="journey-total-label">Hands-on · 18 ch</div>
-            </div>
-            <div class="journey-total-cell">
-              <div class="journey-total-num">3</div>
-              <div class="journey-total-label">Projects · 17 ch</div>
-            </div>
+            <h2 class="section-heading">From basic Python to building 3 AI agents.</h2>
           </div>
         </div>
 
@@ -2660,41 +3219,30 @@
             <div class="delta-box is-start">
               <div class="delta-box-head">
                 <div>
-                  <div class="delta-badge">0.0 · DAY 1 (START)</div>
+                  <div class="delta-badge">0.0 · DAY 1</div>
                   <h3>Basic Python.<br>Confused about AI.</h3>
                 </div>
-                <!-- Minimal Editorial Confused Stick Figure -->
                 <svg class="stick-figure" viewBox="0 0 64 64" fill="none" aria-label="Confused engineer stick figure">
-                  <!-- Question marks -->
                   <text x="8" y="18" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600"
                     fill="#8A8A86">?</text>
                   <text x="48" y="15" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600"
                     fill="#8A8A86">?</text>
-                  <!-- Head -->
                   <circle cx="32" cy="20" r="8" stroke="#0B0B0A" stroke-width="2" />
-                  <!-- Confused face -->
                   <circle cx="29.5" cy="19" r="1" fill="#0B0B0A" />
                   <circle cx="34.5" cy="19" r="1" fill="#0B0B0A" />
                   <path d="M29.5 23.5 Q31 22 32.5 23.5 Q34 25 35 23" stroke="#0B0B0A" stroke-width="1.4"
                     stroke-linecap="round" />
-                  <!-- Torso -->
                   <line x1="32" y1="28" x2="32" y2="44" stroke="#0B0B0A" stroke-width="2" stroke-linecap="round" />
-                  <!-- Left arm scratching head -->
                   <path d="M32 33 L23 30 L25 22" stroke="#0B0B0A" stroke-width="2" stroke-linecap="round"
                     stroke-linejoin="round" />
-                  <!-- Right arm shrugging -->
                   <path d="M32 33 L42 38" stroke="#0B0B0A" stroke-width="2" stroke-linecap="round" />
-                  <!-- Legs -->
                   <path d="M32 44 L25 57" stroke="#0B0B0A" stroke-width="2" stroke-linecap="round" />
                   <path d="M32 44 L39 57" stroke="#0B0B0A" stroke-width="2" stroke-linecap="round" />
                 </svg>
               </div>
               <ul class="delta-list">
-                <li><span class="mark">—</span><span>Knows basic coding, but AI feels like a black box.</span></li>
-                <li><span class="mark">—</span><span>Consumes AI tools &amp; tutorials without building real
-                    systems.</span></li>
-                <li><span class="mark">—</span><span>No credible AI work to show on GitHub or defend in
-                    interviews.</span></li>
+                <li><span class="mark">—</span><span>Consuming AI tools &amp; tutorials without building.</span></li>
+                <li><span class="mark">—</span><span>No credible AI projects on GitHub or resume.</span></li>
               </ul>
             </div>
 
@@ -2708,7 +3256,7 @@
                   stroke-linejoin="round" />
               </svg>
               <div class="delta-bridge-sub">
-                <strong>~1 month, even with a busy schedule</strong><br>
+                <strong>~1 month, busy schedule friendly</strong><br>
                 8 lectures · 4 labs · 3 AI agents
               </div>
             </div>
@@ -2723,7 +3271,7 @@
               </svg>
               <div class="delta-mobile-arrow-text">
                 <strong>YOUR 0 → 1 JOURNEY (~1 MONTH)</strong>
-                8 lectures · 4 hands-on labs · 3 AI agents
+                8 lectures · 4 labs · 3 AI agents
               </div>
             </div>
 
@@ -2731,39 +3279,30 @@
             <div class="delta-box is-finish">
               <div class="delta-box-head">
                 <div>
-                  <div class="delta-badge">1.0 · DAY 30 (FINISH)</div>
+                  <div class="delta-badge">1.0 · DAY 30</div>
                   <h3>Confident AI builder<br>with real proof.</h3>
                 </div>
-                <!-- Minimal Editorial Confident Starry Stick Figure -->
                 <svg class="stick-figure" viewBox="0 0 64 64" fill="none"
                   aria-label="Confident starry engineer stick figure">
-                  <!-- Crisp 4-point stars / sparkles -->
                   <path d="M12 10 L13.5 14 L17.5 15.5 L13.5 17 L12 21 L10.5 17 L6.5 15.5 L10.5 14 Z" fill="#10B981" />
                   <path d="M52 8 L53.2 11.2 L56.5 12.5 L53.2 13.8 L52 17 L50.8 13.8 L47.5 12.5 L50.8 11.2 Z"
                     fill="#34D399" />
                   <path d="M54 27 L54.8 29.2 L57 30 L54.8 30.8 L54 33 L53.2 30.8 L51 30 L53.2 29.2 Z" fill="#FFFFFF"
                     opacity="0.85" />
-                  <!-- Head -->
                   <circle cx="32" cy="20" r="8" stroke="#FFFFFF" stroke-width="2" />
-                  <!-- Confident smile -->
                   <circle cx="29.5" cy="19" r="1" fill="#FFFFFF" />
                   <circle cx="34.5" cy="19" r="1" fill="#FFFFFF" />
                   <path d="M29 22.5 Q32 25.5 35 22.5" stroke="#10B981" stroke-width="1.6" stroke-linecap="round" />
-                  <!-- Torso -->
                   <line x1="32" y1="28" x2="32" y2="44" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" />
-                  <!-- Confident raised arms -->
                   <path d="M32 33 L21 25" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" />
                   <path d="M32 33 L43 25" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" />
-                  <!-- Grounded stance legs -->
                   <path d="M32 44 L24 57" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" />
                   <path d="M32 44 L40 57" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" />
                 </svg>
               </div>
               <ul class="delta-list">
-                <li><span class="mark">✓</span><span>Clear foundations across LLMs, ML, GenAI, and Agents.</span></li>
-                <li><span class="mark">✓</span><span>4 hands-on coding activities completed from scratch.</span></li>
-                <li><span class="mark">✓</span><span><strong>3 industry-relevant AI agent projects</strong> shipped
-                    &amp; interview-ready.</span></li>
+                <li><span class="mark">✓</span><span>Solid foundations + 4 hands-on coding labs done.</span></li>
+                <li><span class="mark">✓</span><span><strong>3 industry-relevant AI agents</strong> on GitHub &amp; resume.</span></li>
               </ul>
             </div>
 
@@ -2774,19 +3313,19 @@
         <div class="pace-strip" aria-label="Estimated time commitment">
           <div class="pace-cell is-highlight">
             <div class="pace-val">~1 Month</div>
-            <div class="pace-desc">Finish even with a busy daily schedule</div>
+            <div class="pace-desc">Even with a busy daily schedule</div>
           </div>
           <div class="pace-cell">
             <div class="pace-val">~200 mins</div>
-            <div class="pace-desc">Focused lecture content across 8 modules</div>
+            <div class="pace-desc">Focused lectures (63 chapters)</div>
           </div>
           <div class="pace-cell">
             <div class="pace-val">~2 hrs / lab</div>
-            <div class="pace-desc">Average time per hands-on activity (4 labs)</div>
+            <div class="pace-desc">4 guided hands-on labs</div>
           </div>
           <div class="pace-cell">
             <div class="pace-val">~1 day / project</div>
-            <div class="pace-desc">Per industry-relevant AI agent (3 projects)</div>
+            <div class="pace-desc">3 AI agent builds</div>
           </div>
         </div>
 
@@ -2802,38 +3341,14 @@
             </button>
             <button class="pillar-btn" data-filter="lab" type="button" role="tab" aria-selected="false">
               <span class="pillar-dot dot-lab"></span>
-              Hands-on Activities (4)
+              Hands-on Labs (4)
             </button>
             <button class="pillar-btn" data-filter="project" type="button" role="tab" aria-selected="false">
               <span class="pillar-dot dot-project"></span>
-              Industry-Relevant Projects (3)
+              AI Agent Projects (3)
             </button>
           </div>
-          <span class="filter-hint" id="filterHint">Showing full 0 → 1 progression</span>
-        </div>
-
-        <!-- Stage Jump Bar (Visible only in Full 0 -> 1 Journey view) -->
-        <div class="elevation-nodes" id="stageJumpBar">
-          <button class="elevation-node-btn is-active" data-jump="stage-0" type="button">
-            <div class="elevation-coord">0.0 · SETUP</div>
-            <div class="elevation-name">Colab &amp; First API</div>
-          </button>
-          <button class="elevation-node-btn" data-jump="stage-1" type="button">
-            <div class="elevation-coord">0.25 · LLMs</div>
-            <div class="elevation-name">LLMs &amp; Action Plans</div>
-          </button>
-          <button class="elevation-node-btn" data-jump="stage-2" type="button">
-            <div class="elevation-coord">0.50 · CORE ML</div>
-            <div class="elevation-name">ML &amp; Self-Driving Lab</div>
-          </button>
-          <button class="elevation-node-btn" data-jump="stage-3" type="button">
-            <div class="elevation-coord">0.75 · GENAI</div>
-            <div class="elevation-name">Media &amp; AI Coding</div>
-          </button>
-          <button class="elevation-node-btn" data-jump="stage-4" type="button">
-            <div class="elevation-coord">1.0 · AGENTS</div>
-            <div class="elevation-name">3 Agent Projects</div>
-          </button>
+          <span class="filter-hint" id="filterHint">15 live modules · 98 chapters</span>
         </div>
 
         <!-- FOCUSED VIEW (Renders ONLY matching items when Lectures / Labs / Projects tab is clicked) -->
@@ -2841,323 +3356,119 @@
           <div class="focused-grid" id="focusedGrid"></div>
         </div>
 
-        <!-- 0 -> 1 CONNECTED SPINE (Published 15 modules / 98 chapters) -->
+        <!-- 0 -> 1 COMPACT CLICKABLE SPINE (Tap any stage for full nested details) -->
         <div class="journey-spine" id="journeySpine">
 
-          <!-- STAGE 0.0 -->
-          <article class="journey-stage" id="stage-0">
-            <div class="stage-marker">0.0</div>
-            <div class="stage-head">
-              <div class="stage-head-left">
-                <span class="stage-kicker">Stage 01 · Environment &amp; Readiness</span>
-                <h3>Zero to First Live AI Call</h3>
-                <span class="stage-outcome">Set up Google Colab, pick the right model, and ship your first working API
-                  request.</span>
+          <button type="button" class="stage-row-btn" data-open-stage="0">
+            <span class="stage-marker">0.0</span>
+            <div class="stage-row-main">
+              <div class="stage-row-top">
+                <span class="stage-row-title">Stage 01 · Colab &amp; First Live API Call</span>
+                <span class="stage-row-sub">8 chapters</span>
               </div>
-              <span class="stage-meta-pill">2 Modules · 8 Chapters</span>
-            </div>
-
-            <div class="stage-lanes">
-              <div class="stage-lane">
-                <div class="lane-label is-lecture">
-                  <span class="pillar-dot dot-lecture"></span> Lecture
-                </div>
-                <div class="module-node" data-type="lecture" data-stage="Stage 01 · Setup">
-                  <div class="module-node-top">
-                    <div class="module-node-title">Setting Things Up (Google Colab for Beginners)</div>
-                    <span class="module-ch">4 ch</span>
-                  </div>
-                  <div class="module-node-sub">Google Colab walkthrough, choosing the right model, first API call, and
-                    starter code.</div>
-                </div>
-              </div>
-
-              <div class="stage-lane">
-                <div class="lane-label is-lab">
-                  <span class="pillar-dot dot-lab"></span> Hands-on Activity
-                </div>
-                <div class="module-node" data-type="lab" data-stage="Stage 01 · Setup">
-                  <div class="module-node-top">
-                    <div class="module-node-title">Basic Python Coding Exercise</div>
-                    <span class="module-ch">4 ch</span>
-                  </div>
-                  <div class="module-node-sub">Warm up core Python fluency inside Colab so coding never slows you down
-                    later.</div>
-                </div>
-              </div>
-
-              <div class="stage-lane">
-                <div class="lane-label is-project">
-                  <span class="pillar-dot dot-project"></span> Stage Output
-                </div>
-                <div class="milestone-box">
-                  <span class="milestone-box-tag">Checkpoint 0.0 Unlocked</span>
-                  <div class="milestone-box-text">Live Colab workspace + working LLM API starter script ready to build
-                    on.</div>
-                </div>
+              <div class="stage-chips">
+                <span class="stage-chip" data-type="lecture"><span class="pillar-dot dot-lecture"></span>Setting Things Up (Google Colab)</span>
+                <span class="stage-chip" data-type="lab"><span class="pillar-dot dot-lab"></span>Basic Python Coding Exercise</span>
               </div>
             </div>
-          </article>
+            <span class="stage-row-cta">Details →</span>
+          </button>
 
-          <!-- STAGE 0.25 -->
-          <article class="journey-stage" id="stage-1">
-            <div class="stage-marker">0.25</div>
-            <div class="stage-head">
-              <div class="stage-head-left">
-                <span class="stage-kicker">Stage 02 · LLM Foundations</span>
-                <h3>LLM Fluency &amp; Structured Workflows</h3>
-                <span class="stage-outcome">Understand how modern LLMs behave and turn messy messages into reliable
-                  action plans.</span>
+          <button type="button" class="stage-row-btn" data-open-stage="1">
+            <span class="stage-marker">0.25</span>
+            <div class="stage-row-main">
+              <div class="stage-row-top">
+                <span class="stage-row-title">Stage 02 · LLM Fluency &amp; Structured Outputs</span>
+                <span class="stage-row-sub">13 chapters</span>
               </div>
-              <span class="stage-meta-pill">2 Modules · 13 Chapters</span>
-            </div>
-
-            <div class="stage-lanes">
-              <div class="stage-lane">
-                <div class="lane-label is-lecture">
-                  <span class="pillar-dot dot-lecture"></span> Lecture
-                </div>
-                <div class="module-node" data-type="lecture" data-stage="Stage 02 · LLMs">
-                  <div class="module-node-top">
-                    <div class="module-node-title">LLMs 101</div>
-                    <span class="module-ch">9 ch</span>
-                  </div>
-                  <div class="module-node-sub">Tokens, context windows, reasoning behavior, and how to engineer
-                    dependable LLM outputs.</div>
-                </div>
-              </div>
-
-              <div class="stage-lane">
-                <div class="lane-label is-lab">
-                  <span class="pillar-dot dot-lab"></span> Hands-on Activity
-                </div>
-                <div class="module-node" data-type="lab" data-stage="Stage 02 · LLMs">
-                  <div class="module-node-top">
-                    <div class="module-node-title">Messages to Action Plan</div>
-                    <span class="module-ch">4 ch</span>
-                  </div>
-                  <div class="module-node-sub">Convert raw, unstructured message threads into clean, prioritized
-                    execution plans.</div>
-                </div>
-              </div>
-
-              <div class="stage-lane">
-                <div class="lane-label is-project">
-                  <span class="pillar-dot dot-project"></span> Stage Output
-                </div>
-                <div class="milestone-box">
-                  <span class="milestone-box-tag">Checkpoint 0.25 Unlocked</span>
-                  <div class="milestone-box-text">Practical LLM intuition—able to engineer structured text workflows
-                    beyond basic chat.</div>
-                </div>
+              <div class="stage-chips">
+                <span class="stage-chip" data-type="lecture"><span class="pillar-dot dot-lecture"></span>LLMs 101</span>
+                <span class="stage-chip" data-type="lab"><span class="pillar-dot dot-lab"></span>Messages to Action Plan</span>
               </div>
             </div>
-          </article>
+            <span class="stage-row-cta">Details →</span>
+          </button>
 
-          <!-- STAGE 0.50 -->
-          <article class="journey-stage" id="stage-2">
-            <div class="stage-marker">0.50</div>
-            <div class="stage-head">
-              <div class="stage-head-left">
-                <span class="stage-kicker">Stage 03 · Core Machine Learning</span>
-                <h3>How Models Actually Learn</h3>
-                <span class="stage-outcome">Go under the hood of ML: visualize gradient descent and apply ML basics to
-                  self-driving cars.</span>
+          <button type="button" class="stage-row-btn" data-open-stage="2">
+            <span class="stage-marker">0.50</span>
+            <div class="stage-row-main">
+              <div class="stage-row-top">
+                <span class="stage-row-title">Stage 03 · Core Machine Learning</span>
+                <span class="stage-row-sub">25 chapters</span>
               </div>
-              <span class="stage-meta-pill">3 Modules · 25 Chapters</span>
-            </div>
-
-            <div class="stage-lanes">
-              <div class="stage-lane">
-                <div class="lane-label is-lecture">
-                  <span class="pillar-dot dot-lecture"></span> Lecture
-                </div>
-                <div class="module-node" data-type="lecture" data-stage="Stage 03 · Core ML">
-                  <div class="module-node-top">
-                    <div class="module-node-title">Machine Learning Concepts</div>
-                    <span class="module-ch">15 ch</span>
-                  </div>
-                  <div class="module-node-sub">Intuition on data, features, training loops, evaluation, overfitting, and
-                    generalization.</div>
-                </div>
-              </div>
-
-              <div class="stage-lane">
-                <div class="lane-label is-lab">
-                  <span class="pillar-dot dot-lab"></span> Hands-on Activities
-                </div>
-                <div class="module-node" data-type="lab" data-stage="Stage 03 · Core ML">
-                  <div class="module-node-top">
-                    <div class="module-node-title">Gradient Descent</div>
-                    <span class="module-ch">3 ch</span>
-                  </div>
-                  <div class="module-node-sub">Interactive optimization mechanics—see loss surfaces and parameter
-                    convergence live.</div>
-                </div>
-                <div class="module-node" data-type="lab" data-stage="Stage 03 · Core ML">
-                  <div class="module-node-top">
-                    <div class="module-node-title">Self-Driving Cars (ML Basics)</div>
-                    <span class="module-ch">7 ch</span>
-                  </div>
-                  <div class="module-node-sub">Apply core ML fundamentals hands-on to an autonomous driving decision
-                    scenario.</div>
-                </div>
-              </div>
-
-              <div class="stage-lane">
-                <div class="lane-label is-project">
-                  <span class="pillar-dot dot-project"></span> Stage Output
-                </div>
-                <div class="milestone-box">
-                  <span class="milestone-box-tag">Checkpoint 0.50 Unlocked</span>
-                  <div class="milestone-box-text">True first-principles ML clarity—able to explain how models learn and
-                    why they fail.</div>
-                </div>
+              <div class="stage-chips">
+                <span class="stage-chip" data-type="lecture"><span class="pillar-dot dot-lecture"></span>Machine Learning Concepts</span>
+                <span class="stage-chip" data-type="lab"><span class="pillar-dot dot-lab"></span>Gradient Descent</span>
+                <span class="stage-chip" data-type="lab"><span class="pillar-dot dot-lab"></span>Self-Driving Cars (ML Basics)</span>
               </div>
             </div>
-          </article>
+            <span class="stage-row-cta">Details →</span>
+          </button>
 
-          <!-- STAGE 0.75 -->
-          <article class="journey-stage" id="stage-3">
-            <div class="stage-marker">0.75</div>
-            <div class="stage-head">
-              <div class="stage-head-left">
-                <span class="stage-kicker">Stage 04 · Multimodal GenAI &amp; AI-Native Coding</span>
-                <h3>Image, Video &amp; AI in Software Engineering</h3>
-                <span class="stage-outcome">Understand how visual GenAI is adopted in industry and upgrade how you build
-                  software with AI.</span>
+          <button type="button" class="stage-row-btn" data-open-stage="3">
+            <span class="stage-marker">0.75</span>
+            <div class="stage-row-main">
+              <div class="stage-row-top">
+                <span class="stage-row-title">Stage 04 · Multimodal GenAI &amp; AI Coding</span>
+                <span class="stage-row-sub">24 chapters</span>
               </div>
-              <span class="stage-meta-pill">4 Modules · 24 Chapters</span>
-            </div>
-
-            <div class="stage-lanes">
-              <div class="stage-lane">
-                <div class="lane-label is-lecture">
-                  <span class="pillar-dot dot-lecture"></span> Visual GenAI Lectures
-                </div>
-                <div class="module-node" data-type="lecture" data-stage="Stage 04 · GenAI">
-                  <div class="module-node-top">
-                    <div class="module-node-title">Image Generation</div>
-                    <span class="module-ch">5 ch</span>
-                  </div>
-                  <div class="module-node-sub">How diffusion models generate and control high-fidelity visuals.</div>
-                </div>
-                <div class="module-node" data-type="lecture" data-stage="Stage 04 · GenAI">
-                  <div class="module-node-top">
-                    <div class="module-node-title">Image Generation: Industry &amp; Adoption</div>
-                    <span class="module-ch">6 ch</span>
-                  </div>
-                  <div class="module-node-sub">Real product, design, and commercial workflows adopting visual GenAI.
-                  </div>
-                </div>
-              </div>
-
-              <div class="stage-lane">
-                <div class="lane-label is-lecture">
-                  <span class="pillar-dot dot-lecture"></span> Video &amp; Engineering Lectures
-                </div>
-                <div class="module-node" data-type="lecture" data-stage="Stage 04 · GenAI">
-                  <div class="module-node-top">
-                    <div class="module-node-title">Video Generation</div>
-                    <span class="module-ch">6 ch</span>
-                  </div>
-                  <div class="module-node-sub">Modern video synthesis architectures and practical creative pipelines.
-                  </div>
-                </div>
-                <div class="module-node" data-type="lecture" data-stage="Stage 04 · GenAI">
-                  <div class="module-node-top">
-                    <div class="module-node-title">AI in Software Engineering</div>
-                    <span class="module-ch">7 ch</span>
-                  </div>
-                  <div class="module-node-sub">Use AI as a serious engineering multiplier—architecture, debugging, and
-                    shipping velocity.</div>
-                </div>
-              </div>
-
-              <div class="stage-lane">
-                <div class="lane-label is-project">
-                  <span class="pillar-dot dot-project"></span> Stage Output
-                </div>
-                <div class="milestone-box">
-                  <span class="milestone-box-tag">Checkpoint 0.75 Unlocked</span>
-                  <div class="milestone-box-text">Full-spectrum GenAI fluency across text, image, video, and AI-assisted
-                    software engineering.</div>
-                </div>
+              <div class="stage-chips">
+                <span class="stage-chip" data-type="lecture"><span class="pillar-dot dot-lecture"></span>Image Generation</span>
+                <span class="stage-chip" data-type="lecture"><span class="pillar-dot dot-lecture"></span>Image Gen: Industry &amp; Adoption</span>
+                <span class="stage-chip" data-type="lecture"><span class="pillar-dot dot-lecture"></span>Video Generation</span>
+                <span class="stage-chip" data-type="lecture"><span class="pillar-dot dot-lecture"></span>AI in Software Engineering</span>
               </div>
             </div>
-          </article>
+            <span class="stage-row-cta">Details →</span>
+          </button>
 
-          <!-- STAGE 1.0 -->
-          <article class="journey-stage stage-final" id="stage-4">
-            <div class="stage-marker">1.0</div>
-            <div class="stage-head">
-              <div class="stage-head-left">
-                <span class="stage-kicker">Stage 05 · Autonomous AI Agents (Capstone Track)</span>
-                <h3>Build 3 Industry-Relevant AI Agents</h3>
-                <span class="stage-outcome">Move beyond single prompts—design multi-step, tool-using agents that
-                  increase your market value.</span>
+          <button type="button" class="stage-row-btn stage-final" data-open-stage="4">
+            <span class="stage-marker">1.0</span>
+            <div class="stage-row-main">
+              <div class="stage-row-top">
+                <span class="stage-row-title">Stage 05 · Build 3 Industry-Relevant AI Agents</span>
+                <span class="stage-row-sub">28 chapters</span>
               </div>
-              <span class="stage-meta-pill">4 Modules · 28 Chapters</span>
-            </div>
-
-            <div class="stage-lanes">
-              <div class="stage-lane">
-                <div class="lane-label is-lecture">
-                  <span class="pillar-dot dot-lecture"></span> Lecture
-                </div>
-                <div class="module-node" data-type="lecture" data-stage="Stage 05 · Agents">
-                  <div class="module-node-top">
-                    <div class="module-node-title">Agents Architecture</div>
-                    <span class="module-ch">11 ch</span>
-                  </div>
-                  <div class="module-node-sub">Reasoning loops, tool calling, memory, state management, and failure
-                    handling in real agentic systems.</div>
-                </div>
-              </div>
-
-              <div class="stage-lane">
-                <div class="lane-label is-project">
-                  <span class="pillar-dot dot-project"></span> Industry-Relevant Projects #1 &amp; #2
-                </div>
-                <div class="module-node" data-type="project" data-stage="Stage 05 · Project 01">
-                  <div class="module-node-top">
-                    <div class="module-node-title">Build a News Intelligence AI Agent</div>
-                    <span class="module-ch">8 ch</span>
-                  </div>
-                  <div class="module-node-sub">Autonomous agent that searches live news, verifies sources, and
-                    synthesizes structured briefings.</div>
-                </div>
-                <div class="module-node" data-type="project" data-stage="Stage 05 · Project 02">
-                  <div class="module-node-top">
-                    <div class="module-node-title">Build an Adaptive Learner Agent</div>
-                    <span class="module-ch">4 ch</span>
-                  </div>
-                  <div class="module-node-sub">Dynamic AI tutor that tracks understanding and adapts explanations and
-                    questions in real time.</div>
-                </div>
-              </div>
-
-              <div class="stage-lane">
-                <div class="lane-label is-project">
-                  <span class="pillar-dot dot-project"></span> Industry-Relevant Project #3
-                </div>
-                <div class="module-node" data-type="project" data-stage="Stage 05 · Project 03">
-                  <div class="module-node-top">
-                    <div class="module-node-title">Build a Document Review Agent</div>
-                    <span class="module-ch">5 ch</span>
-                  </div>
-                  <div class="module-node-sub">
-                    Business-ready document automation pipeline extracting validated, structured outputs from
-                    unstructured files—your flagship portfolio capstone.
-                  </div>
-                </div>
+              <div class="stage-chips">
+                <span class="stage-chip" data-type="lecture"><span class="pillar-dot dot-lecture"></span>Agents Architecture</span>
+                <span class="stage-chip" data-type="project"><span class="pillar-dot dot-project"></span>News Intelligence AI Agent</span>
+                <span class="stage-chip" data-type="project"><span class="pillar-dot dot-project"></span>Adaptive Learner Agent</span>
+                <span class="stage-chip" data-type="project"><span class="pillar-dot dot-project"></span>Document Review Agent</span>
               </div>
             </div>
-          </article>
+            <span class="stage-row-cta">Details →</span>
+          </button>
 
         </div>
       </div>
     </section>
+
+    <!-- CURRICULUM NESTED DETAIL MODAL -->
+    <div class="checkout-modal-backdrop" id="stageModal" role="dialog" aria-modal="true"
+      aria-labelledby="stageModalTitle" aria-hidden="true">
+      <div class="stage-modal">
+        <div class="stage-modal-head">
+          <div>
+            <div class="stage-modal-kicker" id="stageModalKicker">Stage 01 · 0.0</div>
+            <div class="stage-modal-title" id="stageModalTitle">Stage Details</div>
+            <div class="stage-modal-meta" id="stageModalMeta"></div>
+          </div>
+          <button type="button" class="checkout-modal-close" id="closeStageModal" aria-label="Close stage details">×</button>
+        </div>
+
+        <div class="stage-modal-body" id="stageModalBody"></div>
+
+        <div class="stage-modal-foot">
+          <div class="stage-nav-group">
+            <button type="button" class="stage-nav-btn" id="prevStageBtn">← Prev</button>
+            <button type="button" class="stage-nav-btn" id="nextStageBtn">Next →</button>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" id="stageModalEnrollBtn">
+            Enroll Now – ₹1,999 →
+          </button>
+        </div>
+      </div>
+    </div>
 
     <!-- 4. VISUAL PROOF & RESUME IMPACT -->
     <section class="proof-section" id="proof">
@@ -3166,27 +3477,10 @@
           <span class="eyebrow-dot"></span>
           Visual Proof of Work
         </div>
-        <h2 class="section-heading">Understand Deeply. Build real proof.</h2>
+        <h2 class="section-heading">Understand deeply. Show real proof.</h2>
         <p class="section-lead">
-          Recruiters skip generic course certificates. You walk away with interactive visuals, clean codebases, and
-          recruiter-ready resume bullets you can defend line by line.
+          Recruiters skip generic certificates. Walk away with clean GitHub repos and interview-ready resume bullets.
         </p>
-
-        <div class="proof-pillars">
-          <div class="pillar-box">
-            <h3>Learn the right way</h3>
-            <p>Intuition before syntax. Every concept is tied directly to a system you build immediately after.</p>
-          </div>
-          <div class="pillar-box">
-            <h3>Understand it well</h3>
-            <p>No copy-paste wrappers. Handle deep follow-up questions in technical rounds with genuine confidence.</p>
-          </div>
-          <div class="pillar-box">
-            <h3>Create visual proof</h3>
-            <p>Ship interactive visualizers, agent interfaces, and documented repos people can actually see and test.
-            </p>
-          </div>
-        </div>
 
         <!-- Visual Proof: 1) Resume Jump + 2) GitHub Portfolio -->
         <div class="visual-showcase">
@@ -3231,10 +3525,6 @@
           Our Thesis
         </div>
         <h2 class="section-heading">Chasing tools and certificates won't get you hired.</h2>
-        <p class="section-lead">
-          AI is resetting what companies value in engineers. The gap between staying stuck and accelerating comes down
-          to how you spend your learning hours.
-        </p>
 
         <div class="dos-donts-grid">
           <div class="thesis-col dont">
@@ -3247,32 +3537,28 @@
                 <span class="thesis-icon">✕</span>
                 <div>
                   <div class="thesis-item-title">Chase every new AI tool &amp; prompt thread</div>
-                  <div class="thesis-item-desc">Tools churn every quarter. Surface-level tricks won't survive a real
-                    technical interview.</div>
+                  <div class="thesis-item-desc">Tools churn every quarter; tricks fail in real interviews.</div>
                 </div>
               </li>
               <li>
                 <span class="thesis-icon">✕</span>
                 <div>
                   <div class="thesis-item-title">Binge 40-hour passive video playlists</div>
-                  <div class="thesis-item-desc">Watching tutorials feels productive, but leaves you blank when asked to
-                    design a system.</div>
+                  <div class="thesis-item-desc">Watching feels productive until you have to build from scratch.</div>
                 </div>
               </li>
               <li>
                 <span class="thesis-icon">✕</span>
                 <div>
                   <div class="thesis-item-title">Stack generic completion certificates</div>
-                  <div class="thesis-item-desc">Hiring managers scroll past certificates when there's no code or working
-                    demo behind them.</div>
+                  <div class="thesis-item-desc">Recruiters skip certificates without working code behind them.</div>
                 </div>
               </li>
               <li>
                 <span class="thesis-icon">✕</span>
                 <div>
-                  <div class="thesis-item-title">Treat LLMs and models as magic black boxes</div>
-                  <div class="thesis-item-desc">API wrappers are easy to replace; engineers who can debug failure modes
-                    are not.</div>
+                  <div class="thesis-item-title">Treat models as magic black boxes</div>
+                  <div class="thesis-item-desc">API wrappers are replaceable; system thinkers are not.</div>
                 </div>
               </li>
             </ul>
@@ -3288,32 +3574,28 @@
                 <span class="thesis-icon">✓</span>
                 <div>
                   <div class="thesis-item-title">Master durable first-principles foundations</div>
-                  <div class="thesis-item-desc">Understand data, optimization, transformers, and agent loops—so any new
-                    framework takes a day to pick up.</div>
+                  <div class="thesis-item-desc">Learn ML, LLMs &amp; agent loops so any new framework takes a day.</div>
                 </div>
               </li>
               <li>
                 <span class="thesis-icon">✓</span>
                 <div>
-                  <div class="thesis-item-title">Learn by building guided, real-world systems</div>
-                  <div class="thesis-item-desc">Short concept lessons followed immediately by hands-on implementation
-                    cement real skill.</div>
+                  <div class="thesis-item-title">Learn by building real systems hands-on</div>
+                  <div class="thesis-item-desc">Short concept lessons paired immediately with guided coding.</div>
                 </div>
               </li>
               <li>
                 <span class="thesis-icon">✓</span>
                 <div>
                   <div class="thesis-item-title">Publish visual, verifiable proof of work</div>
-                  <div class="thesis-item-desc">Give recruiters clickable demos, clean GitHub repos, and concrete
-                    engineering metrics.</div>
+                  <div class="thesis-item-desc">Give recruiters clickable demos, clean repos &amp; real bullets.</div>
                 </div>
               </li>
               <li>
                 <span class="thesis-icon">✓</span>
                 <div>
-                  <div class="thesis-item-title">Build depth you can defend in the room</div>
-                  <div class="thesis-item-desc">Lead architecture conversations and answer "why did you build it this
-                    way?" with clarity.</div>
+                  <div class="thesis-item-title">Build depth you can defend in interviews</div>
+                  <div class="thesis-item-desc">Answer "why did you design it this way?" with clarity.</div>
                 </div>
               </li>
             </ul>
@@ -3515,12 +3797,10 @@
                 </div>
               </div>
 
-              <a href="https://inspireai.freshlearn.com/checkout/Course/40017"
-                class="btn btn-light btn-lg pricing-cta checkout-link">
-                Enroll Now — <span data-price="current">₹1,999</span>
-                <span class="old-price" data-price="original">₹4,499</span>
+              <button type="button" class="btn btn-light btn-lg pricing-cta" data-open-checkout>
+                Enroll Now – ₹1,999
                 <span class="btn-arrow">→</span>
-              </a>
+              </button>
 
               <div class="pricing-guarantee" id="priceSave">
                 You save ₹2,500 · Secure checkout · 7-Day Money-Back Guarantee
@@ -3545,8 +3825,8 @@
                 </button>
                 <div class="faq-answer-wrapper">
                   <div class="faq-answer">
-                    No ML background or heavy math required. Basic programming comfort (Python or JavaScript) is
-                    recommended—we teach the AI layer from first principles and guide every build.
+                    No ML or heavy math needed. Basic coding comfort (Python or JS) is enough—we teach the AI layer from
+                    first principles.
                   </div>
                 </div>
               </div>
@@ -3558,48 +3838,33 @@
                 </button>
                 <div class="faq-answer-wrapper">
                   <div class="faq-answer">
-                    No. This isn't a programming basics course—it teaches the AI layer: training models, diffusion
-                    pipelines, multi-step agents, and turning them into interview-ready portfolio proof.
+                    No—it teaches the AI layer (ML intuition, LLMs, GenAI &amp; multi-step agents) and turns it into
+                    interview-ready GitHub proof.
                   </div>
                 </div>
               </div>
 
               <div class="faq-item">
                 <button class="faq-question" type="button">
-                  How much time does it take per week?
+                  How long does it take to finish?
                   <span class="faq-icon">+</span>
                 </button>
                 <div class="faq-answer-wrapper">
                   <div class="faq-answer">
-                    Roughly 200 minutes of focused lectures, hands-on activities that take a couple of hours each, and
-                    3 projects that take about a day each. Most learners—whether working full-time or in college—finish
-                    comfortably in ~1 month even with a busy daily schedule.
+                    ~200 mins of lectures, 4 hands-on labs (~2 hrs each), and 3 AI Agent projects (~1 day each). Easy to
+                    finish in ~1 month even with a busy schedule.
                   </div>
                 </div>
               </div>
 
               <div class="faq-item">
                 <button class="faq-question" type="button">
-                  Why learn from Priyam specifically?
+                  Is there a refund policy?
                   <span class="faq-icon">+</span>
                 </button>
                 <div class="faq-answer-wrapper">
                   <div class="faq-answer">
-                    Priyam builds AI at Google today and made the exact transition himself—from Aerospace at IIT
-                    Kharagpur to Microsoft Research, AMEX AI/ML, and Google. Engineer first, educator second.
-                  </div>
-                </div>
-              </div>
-
-              <div class="faq-item">
-                <button class="faq-question" type="button">
-                  What if it isn't the right fit?
-                  <span class="faq-icon">+</span>
-                </button>
-                <div class="faq-answer-wrapper">
-                  <div class="faq-answer">
-                    You're covered by a 7-day money-back guarantee. Email us within 7 days for a full refund—no
-                    friction.
+                    Yes—7-day 100% money-back guarantee. Email us within 7 days for a full refund, no friction.
                   </div>
                 </div>
               </div>
@@ -3618,11 +3883,10 @@
           Build real foundations, complete 4 hands-on labs, and ship 3 industry-relevant AI projects in a month—so you
           walk into interviews with real proof.
         </p>
-        <a href="https://inspireai.freshlearn.com/checkout/Course/40017" class="btn btn-light btn-lg checkout-link">
-          Start Building Today — <span data-price="current">₹1,999</span>
-          <span class="old-price" data-price="original">₹4,499</span>
+        <button type="button" class="btn btn-light btn-lg" data-open-checkout>
+          Enroll Now – ₹1,999
           <span class="btn-arrow">→</span>
-        </a>
+        </button>
         <div class="final-meta">
           7-Day Money-Back Guarantee · Self-Paced · 1,000+ Engineers Trained
         </div>
@@ -3645,7 +3909,7 @@
           <a href="#curriculum">Curriculum</a>
           <a href="#proof">Visual Proof</a>
           <a href="#thesis">Thesis</a>
-          <a href="https://inspireai.freshlearn.com/checkout/Course/40017" class="checkout-link">Enroll</a>
+          <a href="#enroll" data-open-checkout>Enroll Now – ₹1,999</a>
         </div>
       </div>
 
@@ -3655,6 +3919,64 @@
       </div>
     </div>
   </footer>
+
+  <!-- FAST RAZORPAY CHECKOUT MODAL (/v2 TRIAL) -->
+  <div class="checkout-modal-backdrop" id="checkoutModal" role="dialog" aria-modal="true"
+    aria-labelledby="checkoutModalTitle" aria-hidden="true">
+    <div class="checkout-modal">
+      <div class="checkout-modal-head">
+        <div class="checkout-modal-title" id="checkoutModalTitle">Instant Enrollment</div>
+        <button type="button" class="checkout-modal-close" id="closeCheckoutModal" aria-label="Close checkout">×</button>
+      </div>
+
+      <div class="checkout-order-summary">
+        <div>
+          <div class="checkout-order-name">Inspire AI</div>
+          <div class="checkout-order-sub">8 Lectures · 4 Labs · 3 AI Agent Projects</div>
+        </div>
+        <div class="checkout-order-price">
+          <strong>₹1,999</strong>
+          <span>₹4,499</span>
+        </div>
+      </div>
+
+      <div class="checkout-modal-body">
+        <form class="checkout-form" id="v2CheckoutForm" novalidate>
+          <div class="checkout-status" id="checkoutStatus" role="alert"></div>
+
+          <div class="form-field">
+            <label for="buyerName">Full Name</label>
+            <input class="form-input" id="buyerName" name="name" type="text" autocomplete="name"
+              placeholder="e.g. Aarav Sharma" required>
+          </div>
+
+          <div class="form-field">
+            <label for="buyerEmail">Email Address</label>
+            <input class="form-input" id="buyerEmail" name="email" type="email" autocomplete="email"
+              placeholder="you@example.com" required>
+            <div class="field-hint">Course access will be sent to this email</div>
+          </div>
+
+          <div class="form-field">
+            <label for="buyerPhone">Phone Number (UPI / WhatsApp)</label>
+            <div class="phone-input-wrap">
+              <span class="phone-prefix">+91</span>
+              <input class="form-input" id="buyerPhone" name="phone" type="tel" inputmode="numeric" maxlength="10"
+                autocomplete="tel-national" placeholder="10-digit mobile number" required>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary checkout-submit-btn" id="checkoutSubmitBtn">
+            Proceed to Pay ₹1,999 →
+          </button>
+
+          <div class="checkout-trust-note">
+            UPI · Cards · NetBanking via Razorpay · 7-Day Money-Back Guarantee
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
 
   <script>
     /*
@@ -3738,42 +4060,335 @@
     document.addEventListener('DOMContentLoaded', () => {
       applyMarket();
 
-      // 0 -> 1 Elevation Curve Stage Jump
-      const jumpButtons = document.querySelectorAll('.elevation-node-btn');
-      const journeyStages = document.querySelectorAll('.journey-stage');
+      // ─── CURRICULUM DATA + TAP-TO-OPEN NESTED DETAIL MODAL ───
+      const CURRICULUM_STAGES = [
+        {
+          coord: '0.0',
+          kicker: 'Stage 01 · Setup (0.0)',
+          title: 'Colab & First Live API Call',
+          meta: '2 Modules · 8 Chapters · Zero to running real AI code',
+          items: [
+            {
+              type: 'lecture',
+              label: 'Lecture',
+              title: 'Setting Things Up (Google Colab for Beginners)',
+              ch: '4 ch',
+              time: '~20 mins',
+              desc: 'Get your cloud Python workspace running in minutes and make your first live LLM API request.',
+              topics: [
+                'Understanding Google Colab & notebook workflow',
+                'Choosing the right AI model for your task',
+                'API calling and making your first live request',
+                'Starter code template ready for all future labs'
+              ]
+            },
+            {
+              type: 'lab',
+              label: 'Hands-on Lab',
+              title: 'Basic Python Coding Exercise',
+              ch: '4 ch',
+              time: '~1–2 hrs',
+              desc: 'Warm up core Python fundamentals directly inside Colab so syntax never slows you down.',
+              topics: [
+                'Guided coding drills tailored for AI workflows',
+                'Working cleanly with dicts, JSON payloads & loops'
+              ]
+            }
+          ]
+        },
+        {
+          coord: '0.25',
+          kicker: 'Stage 02 · LLMs (0.25)',
+          title: 'LLM Fluency & Structured Outputs',
+          meta: '2 Modules · 13 Chapters · Move beyond random prompting',
+          items: [
+            {
+              type: 'lecture',
+              label: 'Lecture',
+              title: 'LLMs 101',
+              ch: '9 ch',
+              time: '~30 mins',
+              desc: 'Build a sharp mental model of how modern Large Language Models actually reason and generate output.',
+              topics: [
+                'Tokens, context windows & temperature intuition',
+                'Why prompts fail & how to engineer reliable behavior',
+                'Structured outputs for real software systems'
+              ]
+            },
+            {
+              type: 'lab',
+              label: 'Hands-on Lab',
+              title: 'Messages to Action Plan',
+              ch: '4 ch',
+              time: '~2 hrs',
+              desc: 'Turn messy, unstructured message threads into clean, prioritized execution plans programmatically.',
+              topics: [
+                'Parsing real-world messy text with LLM APIs',
+                'Enforcing clean, actionable structured output'
+              ]
+            }
+          ]
+        },
+        {
+          coord: '0.50',
+          kicker: 'Stage 03 · Core ML (0.50)',
+          title: 'Core Machine Learning & Optimization',
+          meta: '3 Modules · 25 Chapters · Understand how models learn',
+          items: [
+            {
+              type: 'lecture',
+              label: 'Lecture',
+              title: 'Machine Learning Concepts',
+              ch: '15 ch',
+              time: '~45 mins',
+              desc: 'First-principles ML intuition without drowning in heavy academic math—so you can explain AI clearly.',
+              topics: [
+                'Data, features, loss functions & training loops',
+                'Overfitting, generalization & real evaluation metrics',
+                'How classical ML connects to modern deep learning'
+              ]
+            },
+            {
+              type: 'lab',
+              label: 'Hands-on Lab',
+              title: 'Gradient Descent',
+              ch: '3 ch',
+              time: '~2 hrs',
+              desc: 'Visualize the exact optimization engine behind model training—loss surfaces, learning rates & convergence.',
+              topics: [
+                'Interactive loss landscape & step-size experiments',
+                'Debugging divergence vs. smooth convergence'
+              ]
+            },
+            {
+              type: 'lab',
+              label: 'Hands-on Lab',
+              title: 'Self-Driving Cars (ML Basics)',
+              ch: '7 ch',
+              time: '~2–3 hrs',
+              desc: 'Apply core ML fundamentals hands-on to an autonomous driving decision scenario.',
+              topics: [
+                'Translating a real-world control problem into ML inputs',
+                'Evaluating model decisions and edge-case failure modes'
+              ]
+            }
+          ]
+        },
+        {
+          coord: '0.75',
+          kicker: 'Stage 04 · GenAI & AI Coding (0.75)',
+          title: 'Image, Video & AI in Software Engineering',
+          meta: '4 Modules · 24 Chapters · Multimodal GenAI + dev velocity',
+          items: [
+            {
+              type: 'lecture',
+              label: 'Lecture',
+              title: 'Image Generation',
+              ch: '5 ch',
+              time: '~20 mins',
+              desc: 'How modern diffusion models generate, steer, and control high-fidelity visual outputs.',
+              topics: [
+                'Diffusion mechanics explained intuitively',
+                'Prompt control, conditioning & consistency'
+              ]
+            },
+            {
+              type: 'lecture',
+              label: 'Lecture',
+              title: 'Image Generation: Industry & Adoption',
+              ch: '6 ch',
+              time: '~20 mins',
+              desc: 'Where visual GenAI actually creates business value across product, design, and marketing teams.',
+              topics: [
+                'Real commercial adoption patterns & limitations',
+                'Evaluating build vs. buy for visual pipelines'
+              ]
+            },
+            {
+              type: 'lecture',
+              label: 'Lecture',
+              title: 'Video Generation',
+              ch: '6 ch',
+              time: '~20 mins',
+              desc: 'How modern AI video synthesis models work and where they fit into practical content workflows.',
+              topics: [
+                'Temporal consistency & video generation architectures',
+                'Practical workflows & current production boundaries'
+              ]
+            },
+            {
+              type: 'lecture',
+              label: 'Lecture',
+              title: 'AI in Software Engineering',
+              ch: '7 ch',
+              time: '~25 mins',
+              desc: 'Use AI as a serious engineering multiplier—architecture, debugging, and shipping cleaner code faster.',
+              topics: [
+                'Architecture-first AI coding (not blind copy-paste)',
+                'Reviewing, testing & debugging AI-generated code'
+              ]
+            }
+          ]
+        },
+        {
+          coord: '1.0',
+          kicker: 'Stage 05 · Capstone Track (1.0)',
+          title: 'Build 3 Industry-Relevant AI Agents',
+          meta: '4 Modules · 28 Chapters · Ship portfolio & interview proof',
+          items: [
+            {
+              type: 'lecture',
+              label: 'Lecture',
+              title: 'Agents Architecture',
+              ch: '11 ch',
+              time: '~30 mins',
+              desc: 'Master the architecture behind autonomous multi-step AI systems before building your 3 capstones.',
+              topics: [
+                'Reasoning loops, tool calling & memory patterns',
+                'State management, guardrails & handling agent failures'
+              ]
+            },
+            {
+              type: 'project',
+              label: 'Industry-Relevant Project #1',
+              title: 'News Intelligence AI Agent',
+              ch: '8 ch',
+              time: '~1 day build',
+              desc: 'Autonomous research agent that monitors live news, verifies sources, and outputs structured briefings.',
+              topics: [
+                'Multi-step web search + source verification loop',
+                'Structured intelligence report generation',
+                'GitHub README & resume bullet framing included'
+              ]
+            },
+            {
+              type: 'project',
+              label: 'Industry-Relevant Project #2',
+              title: 'Adaptive Learner Agent',
+              ch: '4 ch',
+              time: '~1 day build',
+              desc: 'Dynamic AI tutor that tracks learner understanding and adapts explanations and follow-up questions in real time.',
+              topics: [
+                'Stateful learner modeling instead of static chat flows',
+                'Dynamic difficulty & concept-reinforcement logic',
+                'Interview walkthrough & GitHub showcase ready'
+              ]
+            },
+            {
+              type: 'project',
+              label: 'Industry-Relevant Project #3',
+              title: 'Document Review Agent',
+              ch: '5 ch',
+              time: '~1 day build',
+              desc: 'Business-ready document automation agent that reviews unstructured PDFs and extracts validated JSON schemas.',
+              topics: [
+                'End-to-end unstructured document ingestion pipeline',
+                'Strict JSON schema extraction & validation checks',
+                'Flagship capstone built to defend in tech interviews'
+              ]
+            }
+          ]
+        }
+      ];
 
-      jumpButtons.forEach(btn => {
+      const stageModal = document.getElementById('stageModal');
+      const closeStageModalBtn = document.getElementById('closeStageModal');
+      const stageModalKicker = document.getElementById('stageModalKicker');
+      const stageModalTitle = document.getElementById('stageModalTitle');
+      const stageModalMeta = document.getElementById('stageModalMeta');
+      const stageModalBody = document.getElementById('stageModalBody');
+      const prevStageBtn = document.getElementById('prevStageBtn');
+      const nextStageBtn = document.getElementById('nextStageBtn');
+      const stageModalEnrollBtn = document.getElementById('stageModalEnrollBtn');
+      let currentStageIndex = 0;
+
+      function renderStageModal(idx) {
+        currentStageIndex = idx;
+        const stage = CURRICULUM_STAGES[idx];
+        if (!stage) return;
+
+        stageModalKicker.textContent = stage.kicker;
+        stageModalTitle.textContent = stage.title;
+        stageModalMeta.textContent = stage.meta;
+
+        stageModalBody.innerHTML = stage.items.map(item => `
+          <div class="detail-item" data-type="${item.type}">
+            <div class="detail-item-top">
+              <span class="detail-item-badge">${item.label}</span>
+              <span class="module-ch">${item.ch} · ${item.time}</span>
+            </div>
+            <h4>${item.title}</h4>
+            <p>${item.desc}</p>
+            <ul class="detail-topics">
+              ${item.topics.map(t => `<li>${t}</li>`).join('')}
+            </ul>
+          </div>
+        `).join('');
+
+        if (prevStageBtn) prevStageBtn.disabled = idx === 0;
+        if (nextStageBtn) nextStageBtn.disabled = idx === CURRICULUM_STAGES.length - 1;
+        stageModalBody.scrollTop = 0;
+      }
+
+      function openStageModal(idx) {
+        renderStageModal(idx);
+        stageModal.classList.add('is-open');
+        stageModal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeStageModal() {
+        stageModal.classList.remove('is-open');
+        stageModal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+      }
+
+      document.querySelectorAll('[data-open-stage]').forEach(btn => {
         btn.addEventListener('click', () => {
-          const targetId = btn.dataset.jump;
-          const targetEl = document.getElementById(targetId);
-
-          jumpButtons.forEach(b => b.classList.remove('is-active'));
-          btn.classList.add('is-active');
-
-          journeyStages.forEach(s => s.classList.remove('is-highlighted'));
-          if (targetEl) {
-            targetEl.classList.add('is-highlighted');
-            const navOffset = 88;
-            const y = targetEl.getBoundingClientRect().top + window.pageYOffset - navOffset;
-            window.scrollTo({ top: y, behavior: 'smooth' });
-          }
+          openStageModal(Number(btn.dataset.openStage));
         });
       });
 
-      // Zero-clutter Pillar Filter (Shows ONLY matching items — no greying out)
+      if (closeStageModalBtn) closeStageModalBtn.addEventListener('click', closeStageModal);
+      if (stageModal) {
+        stageModal.addEventListener('click', (e) => {
+          if (e.target === stageModal) closeStageModal();
+        });
+      }
+      if (prevStageBtn) {
+        prevStageBtn.addEventListener('click', () => {
+          if (currentStageIndex > 0) renderStageModal(currentStageIndex - 1);
+        });
+      }
+      if (nextStageBtn) {
+        nextStageBtn.addEventListener('click', () => {
+          if (currentStageIndex < CURRICULUM_STAGES.length - 1) renderStageModal(currentStageIndex + 1);
+        });
+      }
+      if (stageModalEnrollBtn) {
+        stageModalEnrollBtn.addEventListener('click', () => {
+          closeStageModal();
+          openCheckoutModal();
+        });
+      }
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && stageModal && stageModal.classList.contains('is-open')) {
+          closeStageModal();
+        }
+      });
+
+      // Zero-clutter Pillar Filter (Shows ONLY matching items — tapping any opens its nested details)
       const pillarButtons = document.querySelectorAll('.pillar-btn');
       const journeySpine = document.getElementById('journeySpine');
-      const stageJumpBar = document.getElementById('stageJumpBar');
       const focusedView = document.getElementById('focusedView');
       const focusedGrid = document.getElementById('focusedGrid');
       const filterHint = document.getElementById('filterHint');
-      const sourceNodes = Array.from(document.querySelectorAll('#journeySpine .module-node'));
 
       const FILTER_META = {
-        all: { hint: 'Showing full 0 → 1 progression' },
-        lecture: { hint: 'Showing all 8 lecture modules · ~200 mins total', label: 'Lecture', time: '~25 mins avg' },
-        lab: { hint: 'Showing all 4 hands-on activities · ~2 hrs each', label: 'Hands-on Activity', time: '~2 hrs avg' },
-        project: { hint: 'Showing all 3 industry-relevant AI projects · ~1 day each', label: 'Industry-Relevant Project', time: '~1 day build' }
+        all: { hint: 'Tap any stage for nested details' },
+        lecture: { hint: '8 lecture modules · ~200 mins total · tap for topics' },
+        lab: { hint: '4 hands-on labs · ~2 hrs each · tap for topics' },
+        project: { hint: '3 industry-relevant AI agents · ~1 day each · tap for details' }
       };
 
       pillarButtons.forEach(btn => {
@@ -3794,36 +4409,45 @@
           if (selected === 'all') {
             focusedView.classList.remove('is-visible');
             journeySpine.classList.remove('is-hidden');
-            if (stageJumpBar) stageJumpBar.classList.remove('is-hidden');
             return;
           }
 
-          // Hide full spine & render ONLY matching cards cleanly
           journeySpine.classList.add('is-hidden');
-          if (stageJumpBar) stageJumpBar.classList.add('is-hidden');
 
-          const matching = sourceNodes.filter(n => n.dataset.type === selected);
+          const matching = [];
+          CURRICULUM_STAGES.forEach((stage, stageIdx) => {
+            stage.items.forEach(item => {
+              if (item.type === selected) {
+                matching.push({ stageIdx, stageLabel: stage.kicker, item });
+              }
+            });
+          });
+
           focusedGrid.className = 'focused-grid' + (selected === 'lab' ? ' is-two-col' : '');
-          focusedGrid.innerHTML = matching.map(node => {
-            const title = node.querySelector('.module-node-title').textContent;
-            const ch = node.querySelector('.module-ch').textContent;
-            const sub = node.querySelector('.module-node-sub').textContent;
-            const stage = node.dataset.stage || '';
-            const meta = FILTER_META[selected];
-            return `
-              <div class="focused-card" data-type="${selected}">
-                <div>
-                  <div class="focused-card-stage">${stage}</div>
-                  <h4>${title}</h4>
-                  <p>${sub}</p>
-                </div>
-                <div class="focused-card-foot">
-                  <span>${ch}</span>
-                  <span>${meta.time}</span>
-                </div>
+          focusedGrid.innerHTML = matching.map(({ stageIdx, stageLabel, item }) => `
+            <div class="focused-card" data-type="${selected}" data-stage-idx="${stageIdx}" role="button" tabindex="0">
+              <div>
+                <div class="focused-card-stage">${stageLabel}</div>
+                <h4>${item.title}</h4>
+                <p>${item.desc}</p>
               </div>
-            `;
-          }).join('');
+              <div class="focused-card-foot">
+                <span>${item.ch} · ${item.time}</span>
+                <span>Details →</span>
+              </div>
+            </div>
+          `).join('');
+
+          focusedGrid.querySelectorAll('.focused-card').forEach(card => {
+            const open = () => openStageModal(Number(card.dataset.stageIdx));
+            card.addEventListener('click', open);
+            card.addEventListener('keydown', (e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                open();
+              }
+            });
+          });
 
           focusedView.classList.add('is-visible');
         });
@@ -3860,6 +4484,217 @@
           target.scrollIntoView({ behavior: 'smooth' });
         });
       });
+
+      // ─── V2 FAST RAZORPAY CHECKOUT MODAL ───
+      const checkoutModal = document.getElementById('checkoutModal');
+      const closeCheckoutBtn = document.getElementById('closeCheckoutModal');
+      const checkoutForm = document.getElementById('v2CheckoutForm');
+      const checkoutStatus = document.getElementById('checkoutStatus');
+      const checkoutSubmitBtn = document.getElementById('checkoutSubmitBtn');
+      const buyerNameInput = document.getElementById('buyerName');
+      const buyerEmailInput = document.getElementById('buyerEmail');
+      const buyerPhoneInput = document.getElementById('buyerPhone');
+
+      let razorpayScriptPromise = null;
+
+      function loadRazorpayScript() {
+        if (window.Razorpay) return Promise.resolve();
+        if (razorpayScriptPromise) return razorpayScriptPromise;
+
+        razorpayScriptPromise = new Promise((resolve, reject) => {
+          const script = document.createElement('script');
+          script.src = 'https://checkout.razorpay.com/v1/checkout.js';
+          script.async = true;
+          script.onload = () => resolve();
+          script.onerror = () => {
+            razorpayScriptPromise = null;
+            reject(new Error('Could not load Razorpay checkout. Please check your connection and try again.'));
+          };
+          document.body.appendChild(script);
+        });
+
+        return razorpayScriptPromise;
+      }
+
+      function setStatus(message, type) {
+        if (!checkoutStatus) return;
+        checkoutStatus.textContent = message || '';
+        checkoutStatus.className = 'checkout-status' + (message ? (type === 'info' ? ' is-info' : ' is-error') : '');
+      }
+
+      function setSubmitting(isLoading) {
+        if (!checkoutSubmitBtn) return;
+        checkoutSubmitBtn.disabled = isLoading;
+        checkoutSubmitBtn.textContent = isLoading ? 'Opening secure checkout...' : 'Proceed to Pay ₹1,999 →';
+      }
+
+      function openCheckoutModal() {
+        if (!checkoutModal) return;
+        setStatus('', '');
+        setSubmitting(false);
+        checkoutModal.classList.add('is-open');
+        checkoutModal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+
+        // Track InitiateCheckout on CTA click
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({
+          event: 'initiate_checkout',
+          value: 1999,
+          currency: 'INR',
+          checkout_variant: 'v2_razorpay'
+        });
+
+        if (typeof window.fbq === 'function') {
+          window.fbq('track', 'InitiateCheckout', { value: 1999, currency: 'INR' });
+        }
+
+        // Warm-load Razorpay SDK in background once user opens modal
+        loadRazorpayScript().catch(() => {});
+
+        setTimeout(() => {
+          if (buyerNameInput) buyerNameInput.focus();
+        }, 60);
+      }
+
+      function closeCheckoutModal() {
+        if (!checkoutModal) return;
+        checkoutModal.classList.remove('is-open');
+        checkoutModal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+      }
+
+      document.querySelectorAll('[data-open-checkout]').forEach(trigger => {
+        trigger.addEventListener('click', (e) => {
+          e.preventDefault();
+          openCheckoutModal();
+        });
+      });
+
+      if (closeCheckoutBtn) {
+        closeCheckoutBtn.addEventListener('click', closeCheckoutModal);
+      }
+
+      if (checkoutModal) {
+        checkoutModal.addEventListener('click', (e) => {
+          if (e.target === checkoutModal) closeCheckoutModal();
+        });
+      }
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && checkoutModal && checkoutModal.classList.contains('is-open')) {
+          closeCheckoutModal();
+        }
+      });
+
+      if (buyerPhoneInput) {
+        buyerPhoneInput.addEventListener('input', () => {
+          buyerPhoneInput.value = buyerPhoneInput.value.replace(/\D/g, '').slice(0, 10);
+        });
+      }
+
+      if (checkoutForm) {
+        checkoutForm.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          setStatus('', '');
+
+          const name = (buyerNameInput.value || '').trim();
+          const email = (buyerEmailInput.value || '').trim().toLowerCase();
+          const phone = (buyerPhoneInput.value || '').replace(/\D/g, '');
+
+          if (name.length < 2) {
+            setStatus('Please enter your full name.', 'error');
+            buyerNameInput.focus();
+            return;
+          }
+
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            setStatus('Please enter a valid email address — your course access will be sent here.', 'error');
+            buyerEmailInput.focus();
+            return;
+          }
+
+          if (!/^[6-9]\d{9}$/.test(phone)) {
+            setStatus('Please enter a valid 10-digit Indian mobile number for UPI / Razorpay.', 'error');
+            buyerPhoneInput.focus();
+            return;
+          }
+
+          setSubmitting(true);
+
+          try {
+            const [, orderRes] = await Promise.all([
+              loadRazorpayScript(),
+              fetch('/.netlify/functions/create-order', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ name, email, phone })
+              })
+            ]);
+
+            const orderData = await orderRes.json().catch(() => ({}));
+            if (!orderRes.ok || !orderData.order_id || !orderData.key_id) {
+              throw new Error(orderData.error || 'Could not initialize payment. Please try again.');
+            }
+
+            const rzp = new window.Razorpay({
+              key: orderData.key_id,
+              amount: orderData.amount,
+              currency: orderData.currency || 'INR',
+              order_id: orderData.order_id,
+              name: 'Build with Priyam',
+              description: 'Inspire AI — Complete Program',
+              prefill: {
+                name,
+                email,
+                contact: phone
+              },
+              notes: {
+                course_id: '40017',
+                name,
+                email,
+                phone,
+                source: 'netlify_v2'
+              },
+              theme: {
+                color: '#059669'
+              },
+              handler: function (response) {
+                try {
+                  sessionStorage.setItem('inspireai_purchase', JSON.stringify({
+                    payment_id: response.razorpay_payment_id,
+                    order_id: response.razorpay_order_id,
+                    email,
+                    name
+                  }));
+                } catch {
+                  // Ignore private browsing storage restrictions
+                }
+                window.location.href = '/thank-you?payment_id=' + encodeURIComponent(response.razorpay_payment_id);
+              },
+              modal: {
+                ondismiss: function () {
+                  setSubmitting(false);
+                  setStatus('Payment window was closed before completing. You can retry anytime below.', 'info');
+                }
+              }
+            });
+
+            rzp.on('payment.failed', function (failureResponse) {
+              setSubmitting(false);
+              const reason = (failureResponse && failureResponse.error && failureResponse.error.description)
+                ? failureResponse.error.description
+                : 'Your payment could not be completed.';
+              setStatus(reason + ' Please try again with UPI or another payment method.', 'error');
+            });
+
+            rzp.open();
+          } catch (err) {
+            setSubmitting(false);
+            setStatus(err.message || 'Something went wrong. Please try again.', 'error');
+          }
+        });
+      }
 
       // Scroll progress indicator
       const scrollIndicator = document.getElementById('scrollIndicator');
