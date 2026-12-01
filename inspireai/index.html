@@ -37,11 +37,11 @@
     content="Learn AI foundations, do hands-on work, and build guided industry-relevant AI projects in ~1 month, even with a busy daily schedule. By Priyam Dalmia (AI Research Engineer @ Google).">
   <meta name="robots" content="index, follow">
 
-  <!-- Polynomic-inspired Tech Typography: Funnel Display + Funnel Sans + JetBrains Mono -->
+  <!-- High-Trust Tech Typography: Plus Jakarta Sans (Headlines) + Funnel Sans (Body) + JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400;500;600;700;800&family=Funnel+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Funnel+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
     rel="stylesheet">
 
   <style>
@@ -81,7 +81,7 @@
       --danger: #B91C1C;
       --danger-soft: #FEF2F2;
 
-      --font-display: 'Funnel Display', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       --font-body: 'Funnel Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 
@@ -371,8 +371,41 @@
     .hero-grid {
       display: grid;
       grid-template-columns: 1.25fr 0.75fr;
-      gap: 56px;
+      grid-template-areas:
+        "hook video"
+        "details video";
+      column-gap: 56px;
+      row-gap: 0;
       align-items: center;
+    }
+
+    .hero-hook {
+      grid-area: hook;
+      align-self: end;
+    }
+
+    .hero-details {
+      grid-area: details;
+      align-self: start;
+    }
+
+    .hero-media {
+      grid-area: video;
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+          "hook"
+          "video"
+          "details";
+        row-gap: 24px;
+      }
+
+      .hero-hook h1 {
+        margin-bottom: 0;
+      }
     }
 
     .hero-tag {
@@ -3065,7 +3098,7 @@
     <section class="hero">
       <div class="container">
         <div class="hero-grid">
-          <div>
+          <div class="hero-hook">
             <div class="hero-tag">
               <span class="eyebrow-dot"></span>
               <strong>INSPIRE AI</strong> · By Priyam Dalmia (AI Research @ Google)
@@ -3076,7 +3109,9 @@
               Do hands-on work.<br>
               <span>Build industry-relevant projects.</span>
             </h1>
+          </div>
 
+          <div class="hero-details">
             <p class="hero-sub">
               The right way to use the AI wave. Skip the tool-chasing hype—build real intuition, complete hands-on
               coding labs, and build 3 industry-relevant AI agent projects in a month, even with a busy daily schedule.
@@ -3107,14 +3142,14 @@
             </div>
           </div>
 
-          <div>
+          <div class="hero-media">
             <div class="video-frame">
               <div class="video-frame-bar">
                 <div class="video-dots"><span></span><span></span><span></span></div>
                 <span>inspire-ai / intro.mp4</span>
               </div>
               <div class="video-aspect">
-                <iframe loading="eager"
+                <iframe class="bunny-video" loading="eager"
                   src="https://iframe.mediadelivery.net/embed/824986/dac49fe3-f21a-497b-b0b7-a5d8ec893098?autoplay=true&loop=true&muted=true&preload=true&responsive=true"
                   title="Inspire AI Introduction — Priyam Dalmia"
                   allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture;"
@@ -3153,8 +3188,8 @@
                 <span>priyam / message.mp4</span>
               </div>
               <div class="video-aspect">
-                <iframe loading="lazy"
-                  src="https://iframe.mediadelivery.net/embed/824986/e36a5db0-cd05-48c4-948d-1b9b4a4de1da?autoplay=false&loop=false&muted=false&preload=true&responsive=true"
+                <iframe class="bunny-video" loading="lazy"
+                  src="https://iframe.mediadelivery.net/embed/824986/e36a5db0-cd05-48c4-948d-1b9b4a4de1da?autoplay=false&loop=true&muted=true&preload=true&responsive=true"
                   title="Priyam Dalmia Teaching Preview"
                   allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture;"
                   allowfullscreen></iframe>
@@ -3652,8 +3687,8 @@
 
           <div class="video-review-card">
             <div class="video-aspect">
-              <iframe loading="lazy"
-                src="https://iframe.mediadelivery.net/embed/824986/1941acfa-6a48-4a13-9faf-902d06041462?autoplay=false&loop=false&muted=false&preload=true&responsive=true"
+              <iframe class="bunny-video" loading="lazy"
+                src="https://iframe.mediadelivery.net/embed/824986/1941acfa-6a48-4a13-9faf-902d06041462?autoplay=false&loop=true&muted=true&preload=true&responsive=true"
                 title="Inspire AI Student Video Testimonial"
                 allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture;"
                 allowfullscreen></iframe>
@@ -4697,6 +4732,58 @@
             setStatus(err.message || 'Something went wrong. Please try again.', 'error');
           }
         });
+      }
+
+      // ─── BUNNY STREAM AUTO-PLAY IN VIEW / AUTO-PAUSE OUT OF VIEW ───
+      const bunnyIframes = Array.from(document.querySelectorAll('iframe.bunny-video'));
+      if (bunnyIframes.length && 'IntersectionObserver' in window) {
+        const playerJsScript = document.createElement('script');
+        playerJsScript.src = 'https://assets.mediadelivery.net/playerjs/playerjs-latest.min.js';
+        playerJsScript.async = true;
+        playerJsScript.onload = () => {
+          if (typeof window.playerjs === 'undefined') return;
+
+          const entries = bunnyIframes.map(iframe => {
+            const player = new window.playerjs.Player(iframe);
+            const state = { iframe, player, ready: false, inView: false };
+            player.on('ready', () => {
+              state.ready = true;
+              if (state.inView) {
+                player.mute();
+                player.play();
+              } else {
+                player.pause();
+              }
+            });
+            return state;
+          });
+
+          const observer = new IntersectionObserver((obsEntries) => {
+            obsEntries.forEach(obs => {
+              const item = entries.find(e => e.iframe === obs.target);
+              if (!item) return;
+
+              item.inView = obs.isIntersecting;
+
+              if (obs.isIntersecting) {
+                // Pause any other playing video so only the visible one plays
+                entries.forEach(other => {
+                  if (other !== item && other.ready) {
+                    other.player.pause();
+                  }
+                });
+                if (item.ready) {
+                  item.player.play();
+                }
+              } else if (item.ready) {
+                item.player.pause();
+              }
+            });
+          }, { threshold: 0.55 });
+
+          entries.forEach(e => observer.observe(e.iframe));
+        };
+        document.body.appendChild(playerJsScript);
       }
 
       // Scroll progress indicator
