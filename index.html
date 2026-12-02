@@ -3472,10 +3472,21 @@
       }
 
       /*
-        Default = India
+        Trust Netlify Edge Geo-IP when present (cannot be overridden with ?market=in abroad)
       */
+      if (window.__BWP_MARKET__ === 'in' || window.__BWP_MARKET__ === 'global') {
+        return window.__BWP_MARKET__;
+      }
 
-      return 'in';
+      /*
+        Local file/dev preview fallback = India; production unknown fallback = global
+      */
+      const host = window.location.hostname || '';
+      if (!host || host === 'localhost' || host === '127.0.0.1') {
+        return 'in';
+      }
+
+      return 'global';
 
     }
 
